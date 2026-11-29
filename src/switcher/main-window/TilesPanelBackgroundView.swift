@@ -18,16 +18,6 @@ extension NSGlassEffectView: EffectView {
         // glass shape on macOS 27 (#5757). Set here, not there: cached views are reused across style
         // and size changes.
         layer!.cornerRadius = cornerRadius
-        applyClearGlassTint()
-    }
-
-    /// The Tint is drawn by the content host, not `tintColor`: on the private clear variant, even an opaque
-    /// red `tintColor` only lightened the glass to gray (probed on macOS 26.7.3). Re-applied on reuse
-    /// because the theme can change between summons.
-    private func applyClearGlassTint() {
-        guard style == .clear else { return }
-        contentView!.wantsLayer = true
-        contentView!.layer!.backgroundColor = Appearance.clearGlassTintColor.cgColor
     }
 
     var hostView: NSView { contentView! }
@@ -69,7 +59,7 @@ class FrostedGlassEffectView: NSVisualEffectView, EffectView {
     }
 }
 
-/// The App Icons and Titles styles use the private `set_variant:` on `NSGlassEffectView` to get the macOS
+/// The App Icons style uses the private `set_variant:` on `NSGlassEffectView` to get the macOS
 /// Cmd-Tab-like clear glass look. `style = .clear` alone renders nearly fully transparent, so the
 /// variant is what makes the panel visible. Lives here as a free helper (no NSGlassEffectView subclass).
 enum LiquidGlass {
@@ -99,8 +89,7 @@ enum EffectViewKind {
 
 func requiredEffectViewKind() -> EffectViewKind {
     if #available(macOS 26.0, *) {
-        let style = Preferences.effectiveAppearanceStyle(SwitcherSession.activeShortcutIndex)
-        if style == .appIcons || style == .titles,
+        if Preferences.effectiveAppearanceStyle(SwitcherSession.activeShortcutIndex) == .appIcons,
            LiquidGlass.canUsePrivateLook {
             return .liquidGlassClear
         }

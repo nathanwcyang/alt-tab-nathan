@@ -24,20 +24,16 @@ class Appearance {
 
     // theme
     static var fontColor = NSColor.red
-    static var clearGlassTintColor = NSColor.red
     static var imagesShadowColor = NSColor.red // for icon, thumbnail and windowless images
     static var material = LegacyMaterial.ultraDark
     static var highlightBorderWidth = CGFloat(3)
-    static var highlightFocusedBackgroundColor = NSColor.red
-    static var highlightHoveredBackgroundColor = NSColor.red
-    static var highlightFocusedBorderColor = NSColor.red
-    static var highlightHoveredBorderColor = NSColor.red
-    /// Personal fork, dark theme only: Radix light-scale Sky 11, about 5.3:1 against white titles. The selection
-    /// uses it at 90%, which keeps about 4.7:1 over a white page; below ~88% small titles drop under 4.5:1.
-    private static let skyHighlightColor = NSColor(srgbRed: 0, green: 0x74 / 255.0, blue: 0x9E / 255.0, alpha: 1)
 
     // theme: constants
     static var enablePanelShadow = true
+    static var highlightFocusedBackgroundColor: NSColor { get { NSColor.systemAccentColor.withAlphaComponent(0.2) } }
+    static var highlightHoveredBackgroundColor: NSColor { get { NSColor.systemAccentColor.withAlphaComponent(0.1) } }
+    static var highlightFocusedBorderColor: NSColor { get { NSColor.systemAccentColor } }
+    static var highlightHoveredBorderColor: NSColor { get { NSColor.systemAccentColor.withAlphaComponent(0.7) } }
     static var searchMatchHighlightColor: NSColor { get { NSColor.systemYellow.withAlphaComponent(0.5) } }
     static var searchMatchForegroundColor: NSColor { get { NSColor(calibratedWhite: 0.12, alpha: 1) } }
 
@@ -86,8 +82,8 @@ class Appearance {
         } else {
             lightTheme()
         }
-        // Clear glass gets no shadow around the panel
-        if requiredEffectViewKind() == .liquidGlassClear {
+        // for Liquid Glass, we don't want a shadow around the panel
+        if #available(macOS 26.0, *), currentStyle == .appIcons && LiquidGlass.canUsePrivateLook {
             enablePanelShadow = false
         } else {
             enablePanelShadow = true
@@ -185,37 +181,20 @@ class Appearance {
 
     private static func updateFont() {
         if #available(macOS 26.0, *) {
-            font = geistFont(ofSize: fontHeight, weight: currentStyle == .appIcons ? .semibold : .regular)
+            font = NSFont.systemFont(ofSize: fontHeight, weight: currentStyle == .appIcons ? .semibold : .medium)
         } else {
-            font = geistFont(ofSize: fontHeight, weight: .regular)
+            font = NSFont.systemFont(ofSize: fontHeight)
         }
     }
 
-    /// Personal fork: Geist is installed in ~/Library/Fonts, not bundled; the system font stands in when it's missing.
-    static func geistFont(ofSize size: CGFloat, weight: NSFont.Weight) -> NSFont {
-        let name = weight == .semibold ? "Geist-SemiBold" : "Geist-Regular"
-        return NSFont(name: name, size: size) ?? NSFont.systemFont(ofSize: size, weight: weight)
-    }
-
     private static func lightTheme() {
-        fontColor = .black
-        clearGlassTintColor = .white.withAlphaComponent(0.2)
-        highlightFocusedBackgroundColor = NSColor.systemAccentColor.withAlphaComponent(0.2)
-        highlightHoveredBackgroundColor = NSColor.systemAccentColor.withAlphaComponent(0.1)
-        highlightFocusedBorderColor = NSColor.systemAccentColor
-        highlightHoveredBorderColor = NSColor.systemAccentColor.withAlphaComponent(0.7)
+        fontColor = .black.withAlphaComponent(0.8)
         imagesShadowColor = .gray.withAlphaComponent(0.8)
         material = LegacyMaterial.mediumLight
     }
 
     private static func darkTheme() {
-        fontColor = .white
-        // Clear glass lightens what's drawn inside it, so this renders weaker than its alpha suggests
-        clearGlassTintColor = .black.withAlphaComponent(0.5)
-        highlightFocusedBackgroundColor = skyHighlightColor.withAlphaComponent(0.9)
-        highlightHoveredBackgroundColor = skyHighlightColor.withAlphaComponent(0.35)
-        highlightFocusedBorderColor = .clear
-        highlightHoveredBorderColor = .clear
+        fontColor = .white.withAlphaComponent(0.85)
         imagesShadowColor = .gray.withAlphaComponent(0.8)
         material = LegacyMaterial.dark
     }

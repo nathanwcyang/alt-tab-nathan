@@ -1,0 +1,14 @@
+# 12: Pick the winning gray and remove the picker
+
+**Suggested model:** the owner picks, then Sonnet
+
+**What to build:** The owner chooses Gray 100 or Gray 90. The winner is hard-coded, and the temporary picker, its stored preference key and any saved value are removed. Settings › Appearance goes back to Upstream's.
+
+**Blocked by:** 11
+
+**Status:** ready-for-human
+
+- [ ] The owner's choice is recorded here
+- [ ] The switcher always uses the chosen gray. No picker, no preference key, no leftover stored value.
+- [ ] The losing gray's values are removed from the Carbon look module, or kept but unused, as the owner decides
+- [ ] Builds, and tests pass. One commit.

@@ -56,7 +56,7 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 ### Tiles (Carbon Selectable Tile)
 28. As the owner, I want each window's tile styled as a Carbon Selectable Tile, so that the core of the switcher is a real Carbon component spec.
 29. As the owner, I want layers in Carbon order (panel `$background`, resting tile `$layer-01`, hovered tile `$layer-hover-01`, selected tile `$layer-selected-01`), so that depth follows Carbon's layering model.
-30. As the owner, I want the selected tile to show both the `$layer-selected-01` background and a `$border-inverse` border, so that I can find the selection in half a second mid-Cmd-Tab.
+30. As the owner, I want the selected tile to show both the `$layer-selected-01` background and a `$layer-selected-inverse` border, so that I can find the selection in half a second mid-Cmd-Tab.
 31. As the owner, I want the selected border drawn inside the tile, so that it never touches or doubles up with neighbouring tiles.
 32. As the owner, I want no checkmark on the selected tile, so that a switcher with one selection at all times isn't cluttered.
 33. As the owner, I want tiles 1px apart (Carbon's condensed gutter), so that the switcher reads as one block and fits more windows.
@@ -78,9 +78,9 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 ### Icons, buttons and badges
 46. As the owner, I want the hover buttons (close, minimize, full screen, quit) shown as Carbon ghost icon-only buttons, so that they match Carbon instead of macOS's colored circles.
 47. As the owner, I want those buttons to use Carbon's ghost icon-button states (hover `$background-hover`, pressed `$background-active`), so that they respond like Carbon buttons.
-48. As the owner, I want the button icons to be Carbon's `Close`, `Subtract`, `Maximize` and `Power`, so that each action has a recognisable Carbon icon.
+48. As the owner, I want the button icons to be Carbon's `Close`, `Minimize`, `Maximize` and `Power`, so that each action has a recognisable Carbon icon.
 49. As the owner, I want Carbon's smallest button size used at Small, or the buttons hidden at Small if even that doesn't fit inside the tile, so that buttons never spill out of a tile.
-50. As the owner, I want the status icons shown as Carbon icons (`ViewOff` for hidden, `Subtract` for minimized, `Maximize` for full screen), so that statuses match Carbon.
+50. As the owner, I want the status icons shown as Carbon icons (`ViewOff` for hidden, `Minimize` for minimized, `Maximize` for full screen), so that statuses match Carbon.
 51. As the owner, I want the Space number shown as plain 12px Carbon text, so that it stays light and readable.
 52. As the owner, I want the same Carbon icon used for an action and for its matching status, so that each meaning has exactly one icon, as in Carbon.
 53. As the owner, I want the Dock count badge drawn as Carbon's badge indicator (with number) in Carbon's badge color, so that counts look like Carbon notifications.
@@ -155,7 +155,7 @@ The work goes in stages with a stop point. The Titles style ships first, the own
   - shadow `0 2px 6px rgba(0,0,0,0.2)`, Carbon's floating-menu shadow, replacing the system window shadow
   - 1px `$border-subtle` outline
 - **Tiles:** these follow the Carbon Selectable Tile spec.
-  - **Layers:** resting `$layer-01`, hover `$layer-hover-01`, selected `$layer-selected-01` plus a `$border-inverse` border drawn inside the tile.
+  - **Layers:** resting `$layer-01`, hover `$layer-hover-01`, selected `$layer-selected-01` plus a `$layer-selected-inverse` border drawn inside the tile.
   - **Focus:** `$focus` is not used.
   - **Spacing:** 16px (`$spacing-05`) padding and a 1px gap between tiles.
   - **Checkmark:** none.
@@ -170,7 +170,7 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 - **Icons:**
   - Each icon is a Carbon icon, taken from the MCP's SVG and stored in the repo as a vector PDF template image, following the repo's assets-optimization skill.
   - The template images are tinted with Carbon icon tokens.
-  - The mapping is: close `Close`, minimize `Subtract`, full screen `Maximize`, quit `Power`, hidden status `ViewOff`, minimized status `Subtract`, full-screen status `Maximize`. The Space number is plain 12px text.
+  - The mapping is: close `Close`, minimize `Minimize`, full screen `Maximize`, quit `Power`, hidden status `ViewOff`, minimized status `Minimize`, full-screen status `Maximize`. The Space number is plain 12px text.
 - **Hover buttons:** these are Carbon ghost icon-only buttons (hover `$background-hover`, pressed `$background-active`), at Carbon's smallest button size. If that size doesn't fit inside a Small tile, the hover buttons are hidden at Small.
 - **Dock badge:** Carbon badge indicator (with number) in Carbon's badge color token.
 - **Search:**
@@ -196,7 +196,7 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 | 25 | Search match highlight | `$highlight`, otherwise bold `$text-primary` |
 | 26 | Open and close animation | None (instant) |
 | 27 | In-tile layout | AltTab's own, with 16px padding |
-| 28 | Selected tile | `$layer-selected-01` background plus `$border-inverse` border, drawn inside |
+| 28 | Selected tile | `$layer-selected-01` background plus `$layer-selected-inverse` border, drawn inside |
 | 29 | Hover vs keyboard selection | Selection always wins; hover background only on other tiles; `$focus` unused |
 | 34 | Buttons at Small | Carbon's smallest button size, hidden if it doesn't fit |
 | 35 | Same icon for an action and its status | Allowed |
@@ -205,7 +205,7 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 
 - **What makes a good test here:** it checks what the resolver returns for a given input (theme, style, size, state), never how the views are built. It compares against the cited token table, so a test fails if a value drifts from Carbon.
 - **Automatic seam: the Carbon look resolver.** Unit tests cover:
-  - Each theme × style × size × state returns the expected tokens (for example: Gray 90, Titles, Medium, selected → `$layer-selected-01` background, `$border-inverse` border, 14px, `$text-primary`).
+  - Each theme × style × size × state returns the expected tokens (for example: Gray 90, Titles, Medium, selected → `$layer-selected-01` background, `$layer-selected-inverse` border, 14px, `$text-primary`).
   - Selected wins over hovered.
   - The forced-dark switcher ignores the Theme preference.
   - Small, Medium and Large map to the right type tokens.
@@ -239,5 +239,5 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 - **Stop point:** the go/stop checkpoint comes after Titles plus the picker. Saying stop costs nothing, because the Personal branch and the Personal build are untouched until the final merge.
 - **Sync rule while this is open:** Syncs go into the Personal branch first, which is then merged into `carbon-ui`.
 - **Skills to use:** the carbon-builder skill and the Carbon MCP are the primary sources. Emil Kowalski's and Jakub Krehel's skills (better-colors, better-typography, better-ui, emil-design-eng) may only *suggest* answers to new gaps, which the owner then approves. They never set values directly.
-- **Unchecked when this spec was written:** whether `$highlight`, the badge color token, Carbon's smallest button size, and the icon names `Close`, `Subtract`, `Maximize`, `Power` and `ViewOff` exist. The token-table ticket confirms each one.
+- **Unchecked when this spec was written:** whether `$highlight`, the badge color token, Carbon's smallest button size, and the icon names `Close`, `Minimize`, `Maximize`, `Power` and `ViewOff` exist. The token-table ticket confirms each one.
 - **Glossary terms to add to CONTEXT.md as they become real:** Carbon look, Carbon theme (Gray 100 / Gray 90), Token table.

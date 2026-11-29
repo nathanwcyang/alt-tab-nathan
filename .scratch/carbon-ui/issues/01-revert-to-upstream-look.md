@@ -8,12 +8,12 @@
 
 **Status:** ready-for-agent
 
-- [ ] `carbon-ui` exists, branched from `personal`, and the spec is committed on it
-- [ ] Diffing the switcher appearance and panel background code against Upstream shows no look changes left. The Gate, the disabled updater and the skipped QA panel are untouched.
-- [ ] Geist font files and their loading code are gone
-- [ ] The glossary's Patch definition no longer lists the look changes, and the Clear glass, Tint and related terms are updated to match
-- [ ] The panel background Specs.md scenarios describe Upstream's behaviour again
-- [ ] The app builds, and existing tests pass
+- [x] `carbon-ui` exists, branched from `personal`, and the spec is committed on it
+- [x] Diffing the switcher appearance and panel background code against Upstream shows no look changes left. The Gate, the disabled updater and the skipped QA panel are untouched.
+- [x] Geist font files and their loading code are gone
+- [x] The glossary's Patch definition no longer lists the look changes, and the Clear glass, Tint and related terms are updated to match
+- [x] The panel background Specs.md scenarios describe Upstream's behaviour again
+- [x] The app builds, and existing tests pass
 - [ ] A screenshot of Titles and Thumbnails on macOS 26 matches Upstream's look
-- [ ] One commit, with a message that follows the repo's commit conventions
+- [x] One commit, with a message that follows the repo's commit conventions
 - [ ] `carbon-ui` is pushed to the Fork, after the owner approves the push

@@ -2,7 +2,7 @@
 
 **Suggested model:** Opus (the icon pipeline is the riskiest part)
 
-**What to build:** Turn the Carbon SVGs from the token table into vector PDF template images, following the repo's assets-optimization skill, tinted with Carbon icon tokens. Replace the hover traffic-light buttons with Carbon ghost icon-only buttons: `Close`, `Subtract`, `Maximize`, `Power`, with hover `$background-hover` and pressed `$background-active`, at Carbon's smallest button size. At Small, hide the buttons if they don't fit inside the tile. Replace the status icons with `ViewOff`, `Subtract` and `Maximize`, show the Space number as plain 12px text, and draw the Dock count as Carbon's badge indicator with number.
+**What to build:** Turn the Carbon SVGs from the token table into vector PDF template images, following the repo's assets-optimization skill, tinted with Carbon icon tokens. Replace the hover traffic-light buttons with Carbon ghost icon-only buttons: `Close`, `Minimize`, `Maximize`, `Power`, with hover `$background-hover` and pressed `$background-active`, at Carbon's smallest button size. At Small, hide the buttons if they don't fit inside the tile. Replace the status icons with `ViewOff`, `Minimize` and `Maximize`, show the Space number as plain 12px text, and draw the Dock count as Carbon's badge indicator with number.
 
 **Blocked by:** 04
 

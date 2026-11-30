@@ -29,6 +29,7 @@ After it finishes, empty the Trash. LaunchServices keeps every trashed AltTab re
 | Debug builds use the in-memory Pro mock | `src/App.swift` |
 | Update feed points at `https://updates.invalid/appcast.xml`, so the stock updater can never replace this build | `src/api/Endpoints.swift` |
 | The Debug-only QA test panel is not created | `src/App.swift` |
+| The Titles switcher uses the Carbon look (dark Carbon Gray 100 panel, Blue 40 selection, SF Pro); Thumbnails and App Icons are untouched | `src/switcher/CarbonLook*.swift`, `src/switcher/main-window/Carbon*.swift`, small hooks in the switcher files, `resources/icons/carbon/` |
 | Build, install and backup script | `personal-build.sh` |
 
 Not changed on purpose: no features or fallbacks were removed, so merge conflicts are rare (only the patches above can conflict). Set the update policy to "manual" in AltTab Settings; the app's default is "check automatically", which only reaches the dead update address. Crash reporting has no app secret, so with "manual" nothing calls the network automatically.

@@ -100,6 +100,7 @@ struct CarbonMetrics {
     let panelCornerRadius: CarbonToken<Double>
     let tileGutter: CarbonToken<Double>
     let panelPadding: CarbonToken<Double>
+    let titleLetterSpacing: CarbonToken<Double>
     let searchFocusOutlineWidth: CarbonToken<Double>
     let searchPadding: CarbonToken<Double>
     let searchBoldWeight: CarbonToken<Int>
@@ -214,6 +215,8 @@ enum CarbonLook {
         tileGutter: CarbonToken(token: "tile gutter (deviation)", source: spec + " gap #20", value: 1),
         // Gap #36: Carbon has no padding for a floating panel; rows run edge to edge, as in a Carbon menu.
         panelPadding: CarbonToken(token: "panel padding (deviation)", source: spec + " gap #36", value: 0),
+        // Gap #44: SF Pro reads cramped at 12–16pt; the owner picked 0.5px by eye (Carbon's largest is 0.32px).
+        titleLetterSpacing: CarbonToken(token: "switcher letter spacing (deviation)", source: spec + " gap #44", value: 0.5),
         // Carbon draws the search focus as `focus-outline('outline')`, 2px solid `$focus`.
         searchFocusOutlineWidth: CarbonToken(token: "focus-outline('outline')", source: styles + "utilities/_focus-outline.scss", value: 2),
         // Gap #36 again: Carbon gives no spacing around a search field inside a panel, so it sits flush like the rows.

@@ -207,7 +207,7 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 | 41 | Gap between the app icon and the title | 16px around the icon inside the icon block, then 16px (`$spacing-05`) from the block to the title, as in Carbon's Contained List |
 | 42 | Block behind each app icon (no Carbon rule) | A solid Gray 60 (`#6f6f6f`, Carbon palette) column, flush with the row's leading edge, the full height of the row, 16px wider than the icon on each side; the selected border runs over it |
 | 43 | Outline around the panel (reverses #18) | None: the rows run to the panel edge; only the 1px gaps between rows remain |
-| 44 | Letter spacing with SF Pro | 0.32px at every size (Carbon's `$label-01` letter spacing), because SF Pro read cramped at 12–16pt |
+| 44 | Letter spacing with SF Pro | 0.5px at every size, picked by eye from rendered samples because SF Pro read cramped at 12–16pt (Carbon's own 0.32px still felt tight); not a Carbon value |
 | 45 | Selected row color (decided early, from ticket 09) | Option C: `$layer-selected-01` fill with a 1px `$link-primary` border (Carbon Blue 40, `#78a9ff`) |
 | 36 | Panel padding between the outline and the rows | 0: rows run edge to edge just inside the 1px outline, as in a Carbon menu (found in the ticket 04 preview; Upstream's 18pt had been kept by mistake) |
 

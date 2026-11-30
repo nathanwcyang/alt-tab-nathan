@@ -205,8 +205,8 @@ enum CarbonSwitcher {
         NSFont.systemFont(ofSize: size, weight: cssWeight >= 600 ? .semibold : .regular)
     }
 
-    /// Gap #44: SF Pro reads cramped at these sizes, so every size gets Carbon's `$label-01` letter spacing (0.32px).
-    static var kern: Double { CarbonLook.metrics.label01.value.letterSpacing }
+    /// Gap #44: SF Pro reads cramped at these sizes, so every size gets the owner's 0.5px letter spacing.
+    static var kern: Double { CarbonLook.metrics.titleLetterSpacing.value }
 
     /// Gap #41: the icon block keeps the tile's 16px (`$spacing-05`) around the icon, then 16px more to the title,
     /// as Carbon's Contained List spaces a row's icon. `nil` keeps Upstream's 2pt.

@@ -5,14 +5,14 @@ final class CarbonLookResolverTests: XCTestCase {
     private let tableHex: [CarbonTheme: [String: Int]] = [
         .gray100: [
             "$background": 0x161616, "$layer-01": 0x262626, "$layer-hover-01": 0x333333, "$layer-selected-01": 0x393939,
-            "$layer-selected-inverse": 0xf4f4f4, "$link-primary": 0x78a9ff, "$gray-60": 0x6f6f6f, "$border-subtle-00": 0x393939, "$border-subtle-01": 0x525252,
+            "$layer-selected-inverse": 0xf4f4f4, "$link-primary": 0x78a9ff, "$border-subtle-00": 0x393939, "$border-subtle-01": 0x525252,
             "$border-strong-01": 0x6f6f6f, "$text-primary": 0xf4f4f4, "$text-secondary": 0xc6c6c6,
             "$icon-primary": 0xf4f4f4, "$icon-secondary": 0xc6c6c6, "$field-01": 0x262626,
             "$highlight": 0x001d6c, "$focus": 0xffffff, "$support-error": 0xfa4d56, "$text-on-color": 0xffffff,
         ],
         .gray90: [
             "$background": 0x262626, "$layer-01": 0x393939, "$layer-hover-01": 0x474747, "$layer-selected-01": 0x525252,
-            "$layer-selected-inverse": 0xf4f4f4, "$link-primary": 0x78a9ff, "$gray-60": 0x6f6f6f, "$border-subtle-00": 0x525252, "$border-subtle-01": 0x6f6f6f,
+            "$layer-selected-inverse": 0xf4f4f4, "$link-primary": 0x78a9ff, "$border-subtle-00": 0x525252, "$border-subtle-01": 0x6f6f6f,
             "$border-strong-01": 0x8d8d8d, "$text-primary": 0xf4f4f4, "$text-secondary": 0xc6c6c6,
             "$icon-primary": 0xf4f4f4, "$icon-secondary": 0xc6c6c6, "$field-01": 0x393939,
             "$highlight": 0x002d9c, "$focus": 0xffffff, "$support-error": 0xff8389, "$text-on-color": 0xffffff,
@@ -27,7 +27,8 @@ final class CarbonLookResolverTests: XCTestCase {
     func testPaletteMatchesTokenTable() {
         for theme in CarbonTheme.allCases {
             let entries = colorEntries(CarbonLook.palette(theme))
-            XCTAssertEqual(entries.count, tableHex[theme]!.count + tableTranslucent.count, "\(theme)")
+            // A token can serve more than one role (the icon block reuses `$background`), so count distinct tokens.
+            XCTAssertEqual(Set(entries.map(\.token)).count, tableHex[theme]!.count + tableTranslucent.count, "\(theme)")
             for entry in entries {
                 let expected = tableHex[theme]![entry.token].map { CarbonColor.hex($0) } ?? tableTranslucent[entry.token]
                 XCTAssertEqual(entry.value, expected, "\(theme) \(entry.token)")

@@ -205,7 +205,7 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 | 39 | Hover buttons in Titles | None, as in Upstream (Titles never shows them); they become Carbon ghost buttons in the Thumbnails ticket |
 | 40 | Typeface (owner tailoring after the ticket 09 trial) | Apple's system font (SF Pro) at Carbon's sizes and line heights; letter spacing per #44; IBM Plex Sans removed |
 | 41 | Gap between the app icon and the title | 16px around the icon inside the icon block, then 16px (`$spacing-05`) from the block to the title, as in Carbon's Contained List |
-| 42 | Block behind each app icon (no Carbon rule) | A solid Gray 60 (`#6f6f6f`, Carbon palette) column, flush with the row's leading edge, the full height of the row, 16px wider than the icon on each side; the selected border runs over it |
+| 42 | Block behind each app icon (no Carbon rule) | A solid column in the theme's `$background` (Gray 100 `#161616`; Gray 90 theme `#262626`), flush with the row's leading edge, the full height of the row, 16px wider than the icon on each side; it merges with the gaps into one dark strip, and the selected border runs over it (was Gray 60 until the owner compared both) |
 | 43 | Outline around the panel (reverses #18) | None: the rows run to the panel edge; only the 1px gaps between rows remain |
 | 44 | Letter spacing with SF Pro | 0.5px at every size, picked by eye from rendered samples because SF Pro read cramped at 12–16pt (Carbon's own 0.32px still felt tight); not a Carbon value |
 | 45 | Selected row color (decided early, from ticket 09) | Option C: `$layer-selected-01` fill with a 1px `$link-primary` border (Carbon Blue 40, `#78a9ff`) |

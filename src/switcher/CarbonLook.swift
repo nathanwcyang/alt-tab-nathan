@@ -137,8 +137,8 @@ enum CarbonLook {
         layerSelectedInverse: color("$layer-selected-inverse", "$g100", .hex(0xf4f4f4)),
         // Gap #45: the selected row's border, Carbon Blue 40.
         linkPrimary: color("$link-primary", "$g100", .hex(0x78a9ff)),
-        // Gap #42: the block behind each app icon, Carbon palette Gray 60 in both themes.
-        iconBlock: CarbonToken(token: "$gray-60", source: "@carbon/colors@11.62.0 gray60", value: .hex(0x6f6f6f)),
+        // Gap #42: the block behind each app icon is the theme's `$background` (Gray 100 here).
+        iconBlock: color("$background", "$g100", .hex(0x161616)),
         borderSubtle00: color("$border-subtle-00", "$g100", .hex(0x393939)),
         borderSubtle01: color("$border-subtle-01", "$g100", .hex(0x525252)),
         borderStrong01: color("$border-strong-01", "$g100", .hex(0x6f6f6f)),
@@ -164,8 +164,8 @@ enum CarbonLook {
         layerSelectedInverse: color("$layer-selected-inverse", "$g90", .hex(0xf4f4f4)),
         // Gap #45: the selected row's border, Carbon Blue 40.
         linkPrimary: color("$link-primary", "$g90", .hex(0x78a9ff)),
-        // Gap #42: the block behind each app icon, Carbon palette Gray 60 in both themes.
-        iconBlock: CarbonToken(token: "$gray-60", source: "@carbon/colors@11.62.0 gray60", value: .hex(0x6f6f6f)),
+        // Gap #42: the block behind each app icon is the theme's `$background`.
+        iconBlock: color("$background", "$g90", .hex(0x262626)),
         borderSubtle00: color("$border-subtle-00", "$g90", .hex(0x525252)),
         borderSubtle01: color("$border-subtle-01", "$g90", .hex(0x6f6f6f)),
         borderStrong01: color("$border-strong-01", "$g90", .hex(0x8d8d8d)),

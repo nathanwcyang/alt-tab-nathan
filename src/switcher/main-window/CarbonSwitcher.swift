@@ -108,6 +108,14 @@ enum CarbonSwitcher {
             tinted(icon, look.icon).draw(in: rect, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
             return true
         }
+        if symbol == Symbols.circledStar.rawValue {
+            // Gap #38: Carbon has no "every Space" icon, so Upstream's star glyph stays, in the Carbon icon color.
+            guard let font = NSFont(name: "SF Pro Text", size: (Appearance.fontHeight * 0.85).rounded()) else { return false }
+            let star = NSAttributedString(string: symbol, attributes: [.font: font, .foregroundColor: look.icon.nsColor])
+            let size = star.size()
+            star.draw(at: NSPoint(x: rect.midX - size.width / 2, y: rect.midY - size.height / 2))
+            return true
+        }
         guard Int(symbol) != nil else { return false }
         NSAttributedString(string: symbol, attributes: textAttributes(CarbonLook.metrics.label01.value, look.title)).draw(in: rect)
         return true

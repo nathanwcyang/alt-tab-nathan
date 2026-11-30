@@ -200,6 +200,9 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 | 29 | Hover vs keyboard selection | Selection always wins; hover background only on other tiles; `$focus` unused |
 | 34 | Buttons at Small | Carbon's smallest button size, hidden if it doesn't fit |
 | 35 | Same icon for an action and its status | Allowed |
+| 37 | Gap between status icons, and between an icon and the title | 4px (`$spacing-02`) |
+| 38 | "On every Space" status (no Carbon icon exists) | Upstream's star glyph, drawn in the Carbon icon color |
+| 39 | Hover buttons in Titles | None, as in Upstream (Titles never shows them); they become Carbon ghost buttons in the Thumbnails ticket |
 | 36 | Panel padding between the outline and the rows | 0: rows run edge to edge just inside the 1px outline, as in a Carbon menu (found in the ticket 04 preview; Upstream's 18pt had been kept by mistake) |
 
 ## Testing Decisions

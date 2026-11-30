@@ -1,8 +1,8 @@
 import Cocoa
 
 /// AppKit glue that applies `CarbonLookResolver` to the switcher. Upstream's files only call in here, so an
-/// Upstream Sync conflicts in a few lines. The styles in `CarbonLookResolver.styles` are Carbon; for every other
-/// style these calls change nothing and the switcher draws as Upstream. See `TilesPanelBackgroundViewSpecs.md`.
+/// Upstream Sync conflicts in a few lines. Only the Titles style is Carbon so far: for every other style these
+/// calls change nothing and the switcher draws as Upstream. See `TilesPanelBackgroundViewSpecs.md`.
 /// TEMPORARY (remove in ticket 12): the stored "Carbon theme" choice behind the Appearance tab's comparison picker.
 /// Plain English labels on purpose: the picker is deleted soon, so it isn't worth translating.
 enum CarbonThemePreference: CaseIterable, MacroPreference {
@@ -18,9 +18,7 @@ enum CarbonSwitcher {
     /// The one place the Carbon theme is chosen. Computed, so a flip in Settings shows the next time the switcher opens.
     static var theme: CarbonTheme { CachedUserDefaults.macroPref("carbonTheme", CarbonThemePreference.allCases).theme }
 
-    static var isActive: Bool { CarbonLookResolver.isCarbon(style) }
-
-    private static var style: AppearanceStylePreference { Preferences.effectiveAppearanceStyle(SwitcherSession.activeShortcutIndex) }
+    static var isActive: Bool { Preferences.effectiveAppearanceStyle(SwitcherSession.activeShortcutIndex) == .titles }
 
     static var tileGutter: CGFloat? { isActive ? CGFloat(CarbonLook.metrics.tileGutter.value) : nil }
 
@@ -36,9 +34,8 @@ enum CarbonSwitcher {
         Appearance.fontHeight = CGFloat(type.size)
         Appearance.font = font(size: Appearance.fontHeight, cssWeight: type.weight)
         Appearance.edgeInsetsSize = CGFloat(tileLook(.resting).padding)
-        // Tiles run to the panel edge (gaps #36, #43). The tile grid also puts its gutter on the outer edges, so the
-        // padding is pulled in by one gutter: the 1px gaps then show only between tiles. In a multi-row grid only the
-        // widest row reaches both sides; shorter rows stay centred, as in Upstream.
+        // Rows run to the panel edge (gaps #36, #43). The tile grid also puts its gutter on the outer edges, so the
+        // padding is pulled in by one gutter: the 1px gaps then show only between rows.
         let metrics = CarbonLook.metrics
         Appearance.windowPadding = CGFloat(metrics.panelPadding.value + metrics.panelOutlineWidth.value - metrics.tileGutter.value)
         Appearance.imagesShadowColor = nil
@@ -153,47 +150,9 @@ enum CarbonSwitcher {
         return image
     }
 
-    // MARK: - Hover buttons (Thumbnails only)
-
-    /// Carbon's xs ghost icon-only button; `nil` keeps Upstream's 16pt traffic light.
-    static var windowControlSize: CGFloat? { isActive ? CGFloat(CarbonLook.metrics.heightXs.value) : nil }
-
-    /// Draws the Carbon ghost button in place of Upstream's colored circle. Returns false outside Carbon.
-    static func drawWindowControl(_ button: TrafficLightButton) -> Bool {
-        guard isActive, let name = windowControlIcon(button.type) else { return false }
-        let look = CarbonLookResolver.iconButton(theme, isHovered: button.isMouseOver, isPressed: button.isHighlighted)
-        if let background = look.background {
-            background.nsColor.setFill()
-            button.bounds.fill(using: .sourceOver)
-        }
-        let side = CGFloat(look.iconSize)
-        let rect = NSRect(x: (button.bounds.width - side) / 2, y: (button.bounds.height - side) / 2, width: side, height: side)
-        tinted(name, look.icon).draw(in: rect, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
-        return true
-    }
-
-    /// The event tap swallows clicks, so AppKit never presses the button itself; this shows `$background-active`
-    /// between the mouse-down and mouse-up that `CursorEvents` sees.
-    static func press(_ target: AnyObject?, _ isPressed: Bool) {
-        guard isActive, let button = target as? TrafficLightButton, button.isHighlighted != isPressed else { return }
-        button.isHighlighted = isPressed
-        button.needsDisplay = true
-    }
-
-    private static func windowControlIcon(_ type: TrafficLightButtonType?) -> String? {
-        let icons = CarbonLook.icons
-        switch type {
-            case .close: return icons.close.value
-            case .miniaturize: return icons.minimize.value
-            case .fullscreen: return icons.maximize.value
-            case .quit: return icons.power.value
-            case nil: return nil
-        }
-    }
-
     // MARK: - Dock badge
 
-    /// Carbon's badge in Carbon styles, Upstream's elsewhere. `badgeSize` keeps Upstream's rebuild-on-icon-size check working.
+    /// Carbon's badge in Titles, Upstream's elsewhere. `badgeSize` keeps Upstream's rebuild-on-icon-size check working.
     static func dockBadge() -> TileFontIconView {
         let badgeSize = TileFontIconView.badgeBaseSize(forIconSize: TileView.iconSize().width)
         return isActive ? CarbonBadgeView(badgeSize: badgeSize) : TileFontIconView(badgeSize: badgeSize)
@@ -230,7 +189,7 @@ enum CarbonSwitcher {
     }
 
     private static func tileLook(_ state: CarbonTileState) -> CarbonTileLook {
-        CarbonLookResolver.tile(theme, style, size, state)
+        CarbonLookResolver.tile(theme, .titles, size, state)
     }
 
     private static func state(_ tile: TileView) -> CarbonTileState {
@@ -256,21 +215,20 @@ enum CarbonSwitcher {
 
     private static let selectionBorderName = "carbonSelectionBorder"
 
-    /// The selected tile's border is drawn over the gutter to each neighbouring tile (see
-    /// `CarbonLookResolver.selectionBorderFrame`), so the blue line takes the place of the dark gutter line. It sits
-    /// above the icon block, the icon and the thumbnail.
+    /// The selected row's border is drawn 1px past the row, over the gutter to each neighbouring row, so the blue
+    /// line takes the place of the dark gutter line. At the list's first and last rows it stays inside the row,
+    /// since there is no gutter there to cover. It sits above the icon block and the icon.
     private static func paintSelectionBorder(_ tile: TileView, _ look: CarbonTileLook?) {
         let existing = tile.layer!.sublayers?.first { $0.name == selectionBorderName }
         guard let look, let color = look.border, let document = tile.superview else { existing?.removeFromSuperlayer(); return }
         let border = existing ?? { let layer = CALayer(); layer.name = selectionBorderName; layer.zPosition = 1; tile.layer!.addSublayer(layer); return layer }()
-        let neighbours = document.subviews.compactMap { $0 as? TileView }.map(\.frame)
-        let grown = CarbonLookResolver.selectionBorderFrame(tile.frame, neighbours: neighbours, bounds: document.bounds,
-                                                            gutter: CarbonLook.metrics.tileGutter.value)
+        let gutter = CGFloat(CarbonLook.metrics.tileGutter.value)
+        let grown = tile.frame.insetBy(dx: 0, dy: -gutter).intersection(document.bounds.insetBy(dx: 0, dy: gutter))
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         border.borderColor = color.cgColor
         border.borderWidth = CGFloat(look.borderWidth)
-        border.frame = tile.convert(grown, from: document)
+        border.frame = tile.convert(grown.isNull ? tile.frame : grown, from: document)
         CATransaction.commit()
     }
 
@@ -278,9 +236,9 @@ enum CarbonSwitcher {
 
     private static let iconBlockName = "carbonIconBlock"
 
-    /// Gaps #42 and #47: a solid block behind the app icon, flush with the tile's leading and top edges, with the
-    /// tile's padding on each side of the icon; its height comes from `CarbonLookResolver.iconBlockHeight`. The
-    /// selected border sits above it.
+    /// Gap #42: a solid column behind the app icon, flush with the tile's leading edge and the full height of the
+    /// row, with the tile's padding on each side of the icon. CALayer composites its border above sublayers, so the
+    /// selected border still runs over the block.
     private static func paintIconBlock(_ tile: TileView, _ isCarbon: Bool) {
         let existing = tile.layer!.sublayers?.first { $0.name == iconBlockName }
         guard isCarbon else { existing?.removeFromSuperlayer(); return }
@@ -291,9 +249,7 @@ enum CarbonSwitcher {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         block.backgroundColor = CarbonLook.palette(theme).iconBlock.value.cgColor
-        let header = Double(max(tile.appIcon.frame.height, TilesView.layoutCache.labelHeight))
-        let height = CGFloat(CarbonLookResolver.iconBlockHeight(style, tileHeight: Double(tile.bounds.height), headerHeight: header))
-        block.frame = NSRect(x: isLTR ? 0 : tile.bounds.width - width, y: 0, width: width, height: height)
+        block.frame = NSRect(x: isLTR ? 0 : tile.bounds.width - width, y: 0, width: width, height: tile.bounds.height)
         CATransaction.commit()
     }
 }

@@ -9,23 +9,13 @@ The only allowed origin of a value is `.scratch/carbon-ui/token-table.md`.
 
 `CarbonLookResolver` turns (Carbon theme, switcher style, switcher size, tile state) into the values the
 views draw. It is pure Foundation, so it runs in the `unit-tests` target on CI. `CarbonSwitcher.swift` applies
-it to the styles in `CarbonLookResolver.styles` (Titles and Thumbnails); App Icons doesn't read it yet.
+it to the Titles style; the other styles don't read it yet.
 
 ## Behavior & edge cases
 
 - **Tile background:** resting `$layer-01`, hovered `$layer-hover-01`, selected `$layer-selected-01` (gap #28).
-- **Tile border:** only a selected tile has one: 1px `$link-primary` (Carbon Blue 40, gap #45). Resting and hovered tiles
-  return no border and width 0.
-- **Selected border frame (gap #46):** `selectionBorderFrame` grows the tile by one gutter on each side (left, right, top,
-  bottom) where another tile lies across that gutter, so the border replaces the dark line between them. A side with no
-  neighbour (the grid's outer edge, or beside a short centred row) stays on the tile. The result never leaves the
-  document. In Titles this is just above and below; in the Thumbnails grid it is all four sides.
-- **Icon block height (gaps #42, #47):** the full tile height in Titles; in Thumbnails only the header row plus the
-  tile's `$spacing-05` above and below it.
-- **Carbon styles:** `styles` is Titles and Thumbnails. App Icons is not Carbon until ticket 11.
-- **Hover buttons (Thumbnails only):** Carbon's ghost icon-only button at xs: 24 square, a 16px `$icon-primary` icon,
-  transparent at rest, `$background-hover` when hovered, `$background-active` when pressed (pressed wins), and never a
-  `$focus` ring. Icons: `Close` (only on Carbon's 32px artboard, drawn at 16), `Minimize`, `Maximize`, `Power`.
+- **Tile border:** only a selected tile has one: 1px `$link-primary` (Carbon Blue 40, gap #45), drawn over the 1px gaps to neighbouring rows (gap #46, see CarbonSwitcher),
+  so it replaces the dark line between it and each neighbour. Resting and hovered tiles return no border and width 0.
 - **Selection wins:** `state(isSelected:isHovered:)` returns `.selected` whenever the tile is selected, so a
   tile is never drawn both hovered and selected (gap #29).
 - **`$focus` is never produced.** The keyboard selection is shown by the selected style alone (gap #29).
@@ -35,8 +25,8 @@ it to the styles in `CarbonLookResolver.styles` (Titles and Thumbnails); App Ico
   with Carbon's weight, line height (a multiple of the size) and letter spacing (gap #21).
 - **Status icons:** `$icon-secondary`, or `$icon-primary` when selected (Carbon's secondary-to-primary rule).
   Each status slot is a 16px icon plus a `$spacing-02` (4) gap: 20 × 16.
-- **Icons:** `ViewOff`, `Minimize`, `Maximize`, `Search` and `Power` from `@carbon/icons@11.92.0` `svg/16/`, and `Close`
-  from `svg/32/`, each the name of a bundled template PDF (`resources/icons/carbon/`), tinted at draw time.
+- **Icons:** `ViewOff`, `Minimize` and `Maximize` from `@carbon/icons@11.92.0` `svg/16/`, each the name of a
+  bundled template PDF (`resources/icons/carbon/`), tinted at draw time.
 - **Badge:** Carbon's badge indicator: `$support-error` fill, `$text-on-color` text in `$helper-text-01`
   (12px, the badge's own type style), `$spacing-02` inline padding, `$spacing-01` bottom padding, min size
   `$spacing-03` (8), max height `$spacing-05` (16). With text it is 16 tall and text width + 8 wide (rounded
@@ -50,7 +40,7 @@ it to the styles in `CarbonLookResolver.styles` (Titles and Thumbnails); App Ico
   selected row ever becomes a `$highlight` fill (`selectedRowUsesHighlight`), only that row's matches turn
   SemiBold (600) in `$text-primary` instead, because a `$highlight` chip would vanish on it.
 - **Padding:** `$spacing-05` (16) on every tile, every style and size (gap #27).
-- **Style:** an input, but every Carbon style resolves the same tile today.
+- **Style:** an input, but every style resolves the same today.
 - **Size:** `CarbonSize` has only small, medium and large. `size(_:)` maps AltTab's size after `Auto` is
   resolved; a leftover `.auto` maps to `.large`, as Upstream draws it.
 - **Line height in points:** size × Carbon's multiple, rounded to a whole point (16, 18, 22). Rounding, not
@@ -73,12 +63,7 @@ Mirrors `CarbonLookResolverTests.swift` 1:1.
 - **testSizeMapping** — Small, Medium and Large map to themselves; Auto maps to Large.
 - **testLineHeightInPoints** — Small, Medium and Large give 16, 18 and 22 points.
 - **testPanel** — each theme's panel background, outline, outline width, corners and shadow.
-- **testIconsAreTheTableNamesAndBundledTemplates** — the icons are `ViewOff`, `Minimize`, `Maximize`, `Search`, `Close` and `Power` from `@carbon/icons@11.92.0` (`Close` from `svg/32/`, the rest from `svg/16/`), each a `…Template` resource.
-- **testCarbonStyles** — Titles and Thumbnails are Carbon; App Icons is not.
-- **testThumbnailsTiles** — every Thumbnails theme × size × state resolves exactly like Titles, and AltTab's sizes map to 12, 14 and 16.
-- **testIconButton** — the hover button is 24 square with a 16 `$icon-primary` icon; transparent at rest, `$background-hover` hovered, `$background-active` pressed, and pressed wins over hovered.
-- **testIconBlockHeight** — Titles gets the full tile height; Thumbnails gets the header row plus 16 above and below.
-- **testSelectionBorderFrame** — in a 2 × 2 grid the border grows only towards neighbours; a lone tile stays put; a short centred last row grows up only; the result never leaves the document; a Titles row grows above and below.
+- **testIconsAreTheTableNamesAndBundledTemplates** — the icons are `ViewOff`, `Minimize`, `Maximize` and `Search` from `@carbon/icons@11.92.0` `svg/16/`, each a `…Template` resource.
 - **testStatusIconCell** — a status slot is 20 × 16.
 - **testBadge** — each theme's badge fill, text color and type.
 - **testBadgeSize** — no text gives the 8 × 8 dot; one digit gives 16 × 16; four digits round the width up.

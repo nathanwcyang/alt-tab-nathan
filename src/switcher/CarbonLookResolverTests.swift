@@ -129,69 +129,11 @@ final class CarbonLookResolverTests: XCTestCase {
 
     func testIconsAreTheTableNamesAndBundledTemplates() {
         let icons = CarbonLook.icons
-        let all = [icons.viewOff, icons.minimize, icons.maximize, icons.search, icons.close, icons.power]
-        XCTAssertEqual(all.map(\.token), ["ViewOff", "Minimize", "Maximize", "Search", "Close", "Power"])
-        for icon in all {
-            let artboard = icon.token == "Close" ? "32" : "16"
-            XCTAssertTrue(icon.source.hasPrefix("@carbon/icons@11.92.0 svg/\(artboard)/"), icon.token)
+        XCTAssertEqual([icons.viewOff.token, icons.minimize.token, icons.maximize.token, icons.search.token], ["ViewOff", "Minimize", "Maximize", "Search"])
+        for icon in [icons.viewOff, icons.minimize, icons.maximize, icons.search] {
+            XCTAssertTrue(icon.source.hasPrefix("@carbon/icons@11.92.0 svg/16/"), icon.token)
             XCTAssertTrue(icon.value.hasSuffix("Template"), icon.token)
         }
-    }
-
-    func testCarbonStyles() {
-        XCTAssertTrue(CarbonLookResolver.isCarbon(.titles))
-        XCTAssertTrue(CarbonLookResolver.isCarbon(.thumbnails))
-        XCTAssertFalse(CarbonLookResolver.isCarbon(.appIcons), "App Icons stays Upstream until ticket 11")
-    }
-
-    func testThumbnailsTiles() {
-        for theme in CarbonTheme.allCases {
-            for size in CarbonSize.allCases {
-                for state in CarbonTileState.allCases {
-                    XCTAssertEqual(CarbonLookResolver.tile(theme, .thumbnails, size, state), CarbonLookResolver.tile(theme, .titles, size, state),
-                                   "\(theme) \(size) \(state)")
-                }
-            }
-        }
-        let sizes: [AppearanceSizePreference: Double] = [.small: 12, .medium: 14, .large: 16, .auto: 16]
-        for (size, points) in sizes {
-            XCTAssertEqual(CarbonLookResolver.font(CarbonLookResolver.size(size)).size, points, "\(size)")
-        }
-    }
-
-    func testIconButton() {
-        for theme in CarbonTheme.allCases {
-            let rest = CarbonLookResolver.iconButton(theme, isHovered: false, isPressed: false)
-            XCTAssertEqual(rest, CarbonIconButtonLook(background: nil, icon: .hex(0xf4f4f4), size: 24, iconSize: 16), "\(theme)")
-            XCTAssertEqual(CarbonLookResolver.iconButton(theme, isHovered: true, isPressed: false).background, .rgba(141, 141, 141, 0.16), "\(theme)")
-            XCTAssertEqual(CarbonLookResolver.iconButton(theme, isHovered: false, isPressed: true).background, .rgba(141, 141, 141, 0.4), "\(theme)")
-            XCTAssertEqual(CarbonLookResolver.iconButton(theme, isHovered: true, isPressed: true).background, .rgba(141, 141, 141, 0.4), "pressed wins")
-        }
-    }
-
-    func testIconBlockHeight() {
-        XCTAssertEqual(CarbonLookResolver.iconBlockHeight(.titles, tileHeight: 62, headerHeight: 30), 62, "Titles: the full row")
-        XCTAssertEqual(CarbonLookResolver.iconBlockHeight(.thumbnails, tileHeight: 300, headerHeight: 28), 60, "Thumbnails: the header only")
-    }
-
-    func testSelectionBorderFrame() {
-        // A 2 × 2 grid with 1px gutters, inside a document that has a 1px gutter on its outer edges too.
-        let bounds = CGRect(x: 0, y: 0, width: 203, height: 103)
-        let tiles = [CGRect(x: 1, y: 1, width: 100, height: 50), CGRect(x: 102, y: 1, width: 100, height: 50),
-                     CGRect(x: 1, y: 52, width: 100, height: 50), CGRect(x: 102, y: 52, width: 100, height: 50)]
-        let grow = { (tile: CGRect, neighbours: [CGRect]) in
-            CarbonLookResolver.selectionBorderFrame(tile, neighbours: neighbours, bounds: bounds, gutter: 1)
-        }
-        XCTAssertEqual(grow(tiles[0], tiles), CGRect(x: 1, y: 1, width: 101, height: 51), "only right and down, where neighbours are")
-        XCTAssertEqual(grow(tiles[3], tiles), CGRect(x: 101, y: 51, width: 101, height: 51), "only left and up")
-        XCTAssertEqual(grow(tiles[0], [tiles[0]]), tiles[0], "alone: stays on the tile")
-        let centred = CGRect(x: 52, y: 52, width: 100, height: 50)
-        XCTAssertEqual(grow(centred, [tiles[0], tiles[1], centred]), CGRect(x: 52, y: 51, width: 100, height: 51), "a short last row: up only")
-        let wide = CGRect(x: -5, y: 0, width: 300, height: 103)
-        XCTAssertEqual(grow(wide, [CGRect(x: 296, y: 0, width: 10, height: 10)]), bounds, "never leaves the document")
-        let rows = [CGRect(x: 0, y: 0, width: 200, height: 40), CGRect(x: 0, y: 41, width: 200, height: 40), CGRect(x: 0, y: 82, width: 200, height: 40)]
-        XCTAssertEqual(CarbonLookResolver.selectionBorderFrame(rows[1], neighbours: rows, bounds: CGRect(x: 0, y: 0, width: 200, height: 122), gutter: 1),
-                       CGRect(x: 0, y: 40, width: 200, height: 42), "Titles: over the gap above and below")
     }
 
     func testSearchField() {

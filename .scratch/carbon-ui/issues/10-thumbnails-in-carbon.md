@@ -11,6 +11,6 @@
 - [ ] The hover buttons (only shown in Thumbnails) become Carbon ghost icon-only buttons, 24px (xs) square: `Close`, `Minimize`, `Maximize`, `Power`, from `@carbon/icons` as PDF template images like ticket 07's. Transparent at rest, `$background-hover` on hover, `$background-active` when pressed, no focus ring. They still close, minimize, go full screen and quit (moved here from ticket 07, gap #39).
 - [ ] Thumbnails at Small, Medium and Large passes the checklist in both grays
 - [ ] Light thumbnails sit cleanly on the dark tiles, with the selection still obvious
-- [x] Resolver tests extended to the Thumbnails style
+- [ ] Resolver tests extended to the Thumbnails style
 - [ ] The switcher with 30+ windows opens no slower than before
-- [x] Builds, and tests pass. One commit.
+- [ ] Builds, and tests pass. One commit.

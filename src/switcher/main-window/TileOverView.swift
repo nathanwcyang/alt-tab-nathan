@@ -145,7 +145,6 @@ class TileOverView: FlippedView {
                 button.isHidden = shouldHide
                 button.needsDisplay = true
             }
-            assignIfDifferent(&button.frame.size, NSSize(width: TrafficLightButton.size, height: TrafficLightButton.size))
             assignIfDifferent(&button.frame.origin, NSPoint(x: thumbnailOrigin.x + xOffset, y: thumbnailOrigin.y + yOffset))
             xOffset += TrafficLightButton.size + TrafficLightButton.spacing
             if xOffset + TrafficLightButton.size > thumbnailWidth {

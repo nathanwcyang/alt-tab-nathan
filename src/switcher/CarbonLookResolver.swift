@@ -63,16 +63,6 @@ struct CarbonSearchLook: Equatable {
     let padding: Double
 }
 
-/// Carbon's ghost icon-only button (`components/button/_button.scss`) at the xs size: transparent at rest, no
-/// focus ring (gap #29), so the hover buttons never compete with the keyboard selection.
-struct CarbonIconButtonLook: Equatable {
-    /// `nil` is transparent.
-    let background: CarbonColor?
-    let icon: CarbonColor
-    let size: Double
-    let iconSize: Double
-}
-
 /// How a matched run of letters is drawn. The title color is never changed, so `nil` leaves it as it is.
 struct CarbonSearchMatchLook: Equatable {
     let background: CarbonColor?
@@ -82,18 +72,13 @@ struct CarbonSearchMatchLook: Equatable {
 }
 
 enum CarbonLookResolver {
-    /// The styles drawn in Carbon. Every other style is Upstream's, untouched.
-    static let styles: Set<AppearanceStylePreference> = [.titles, .thumbnails]
-
-    static func isCarbon(_ style: AppearanceStylePreference) -> Bool { styles.contains(style) }
-
     /// Selection always wins over hover (gap #29).
     static func state(isSelected: Bool, isHovered: Bool) -> CarbonTileState {
         guard !isSelected else { return .selected }
         return isHovered ? .hovered : .resting
     }
 
-    /// `style` is part of the input so a style-specific rule has a seam; today every Carbon style resolves the same tile.
+    /// `style` is part of the input so a later style-specific rule has a seam; today every style resolves the same.
     static func tile(_ theme: CarbonTheme, _ style: AppearanceStylePreference, _ size: CarbonSize, _ state: CarbonTileState) -> CarbonTileLook {
         let palette = CarbonLook.palette(theme)
         let padding = CarbonLook.metrics.spacing05.value
@@ -105,34 +90,6 @@ enum CarbonLookResolver {
         return CarbonTileLook(background: palette.layerSelected01.value, border: palette.linkPrimary.value,
                               borderWidth: CarbonLook.metrics.selectedTileBorderWidth.value, title: palette.textPrimary.value,
                               icon: palette.iconPrimary.value, font: font(size), padding: padding)
-    }
-
-    /// Pressed wins over hovered, as Carbon's `:active` follows `:hover`.
-    static func iconButton(_ theme: CarbonTheme, isHovered: Bool, isPressed: Bool) -> CarbonIconButtonLook {
-        let palette = CarbonLook.palette(theme)
-        let metrics = CarbonLook.metrics
-        let background = isPressed ? palette.backgroundActive.value : isHovered ? palette.backgroundHover.value : nil
-        return CarbonIconButtonLook(background: background, icon: palette.iconPrimary.value, size: metrics.heightXs.value, iconSize: metrics.iconSize.value)
-    }
-
-    /// Gap #42 / #47: the block behind the app icon is the full tile height in Titles, and only the header row
-    /// (the row plus the tile's padding above and below it) in Thumbnails, where the window's picture fills the rest.
-    static func iconBlockHeight(_ style: AppearanceStylePreference, tileHeight: Double, headerHeight: Double) -> Double {
-        style == .thumbnails ? headerHeight + CarbonLook.metrics.spacing05.value * 2 : tileHeight
-    }
-
-    /// Gap #46: the selected border grows by `gutter` on each side where a neighbouring tile lies across that gutter,
-    /// so it covers the dark line between them; on a side with no neighbour it stays on the tile. Never leaves `bounds`.
-    static func selectionBorderFrame(_ tile: CGRect, neighbours: [CGRect], bounds: CGRect, gutter: Double) -> CGRect {
-        let g = CGFloat(gutter)
-        func reaches(_ strip: CGRect) -> Bool { neighbours.contains { $0 != tile && $0.intersects(strip) } }
-        let left = reaches(CGRect(x: tile.minX - g * 2, y: tile.minY, width: g * 2, height: tile.height)) ? g : 0
-        let right = reaches(CGRect(x: tile.maxX, y: tile.minY, width: g * 2, height: tile.height)) ? g : 0
-        let top = reaches(CGRect(x: tile.minX, y: tile.minY - g * 2, width: tile.width, height: g * 2)) ? g : 0
-        let bottom = reaches(CGRect(x: tile.minX, y: tile.maxY, width: tile.width, height: g * 2)) ? g : 0
-        let grown = CGRect(x: tile.minX - left, y: tile.minY - top, width: tile.width + left + right, height: tile.height + top + bottom)
-        let clamped = grown.intersection(bounds)
-        return clamped.isNull ? tile : clamped
     }
 
     /// One status slot: a 16px icon (or the Space number in `$label-01`, which is 16px tall) plus a

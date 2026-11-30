@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Each listed entry is removed from the look file and from the tests' hex tables, after confirming by search that nothing reads it
-- [ ] The citation ("no invented values") test still passes
-- [ ] Nothing the switcher draws changes
-- [ ] Builds, and tests pass. One commit.
+- [x] Each listed entry is removed from the look file and from the tests' hex tables, after confirming by search that nothing reads it
+- [x] The citation ("no invented values") test still passes
+- [x] Nothing the switcher draws changes
+- [x] Builds, and tests pass. One commit.

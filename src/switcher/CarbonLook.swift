@@ -57,11 +57,9 @@ struct CarbonPalette {
     let layer01: CarbonToken<CarbonColor>
     let layerHover01: CarbonToken<CarbonColor>
     let layerSelected01: CarbonToken<CarbonColor>
-    let layerSelectedInverse: CarbonToken<CarbonColor>
     let linkPrimary: CarbonToken<CarbonColor>
     let iconBlock: CarbonToken<CarbonColor>
     let borderSubtle00: CarbonToken<CarbonColor>
-    let borderSubtle01: CarbonToken<CarbonColor>
     let borderStrong01: CarbonToken<CarbonColor>
     let textPrimary: CarbonToken<CarbonColor>
     let textSecondary: CarbonToken<CarbonColor>
@@ -88,12 +86,7 @@ struct CarbonMetrics {
     let bodyCompact01: CarbonToken<CarbonType>
     let bodyCompact02: CarbonToken<CarbonType>
     let menuShadow: CarbonToken<CarbonShadow>
-    let heightXs: CarbonToken<Double>
-    let heightSm: CarbonToken<Double>
     let heightMd: CarbonToken<Double>
-    let heightLg: CarbonToken<Double>
-    let heightXl: CarbonToken<Double>
-    let height2xl: CarbonToken<Double>
     let selectedTileBorderWidth: CarbonToken<Double>
     let searchBorderBottomWidth: CarbonToken<Double>
     let panelOutlineWidth: CarbonToken<Double>
@@ -133,13 +126,11 @@ enum CarbonLook {
         layer01: color("$layer-01", "$g100", .hex(0x262626)),
         layerHover01: color("$layer-hover-01", "$g100", .hex(0x333333)),
         layerSelected01: color("$layer-selected-01", "$g100", .hex(0x393939)),
-        layerSelectedInverse: color("$layer-selected-inverse", "$g100", .hex(0xf4f4f4)),
         // Gap #45: the selected row's border, Carbon Blue 40.
         linkPrimary: color("$link-primary", "$g100", .hex(0x78a9ff)),
         // Gap #42: the block behind each app icon is the theme's `$background` (Gray 100 here).
         iconBlock: color("$background", "$g100", .hex(0x161616)),
         borderSubtle00: color("$border-subtle-00", "$g100", .hex(0x393939)),
-        borderSubtle01: color("$border-subtle-01", "$g100", .hex(0x525252)),
         borderStrong01: color("$border-strong-01", "$g100", .hex(0x6f6f6f)),
         textPrimary: color("$text-primary", "$g100", .hex(0xf4f4f4)),
         textSecondary: color("$text-secondary", "$g100", .hex(0xc6c6c6)),
@@ -160,13 +151,11 @@ enum CarbonLook {
         layer01: color("$layer-01", "$g90", .hex(0x393939)),
         layerHover01: color("$layer-hover-01", "$g90", .hex(0x474747)),
         layerSelected01: color("$layer-selected-01", "$g90", .hex(0x525252)),
-        layerSelectedInverse: color("$layer-selected-inverse", "$g90", .hex(0xf4f4f4)),
         // Gap #45: the selected row's border, Carbon Blue 40.
         linkPrimary: color("$link-primary", "$g90", .hex(0x78a9ff)),
         // Gap #42: the block behind each app icon is the theme's `$background`.
         iconBlock: color("$background", "$g90", .hex(0x262626)),
         borderSubtle00: color("$border-subtle-00", "$g90", .hex(0x525252)),
-        borderSubtle01: color("$border-subtle-01", "$g90", .hex(0x6f6f6f)),
         borderStrong01: color("$border-strong-01", "$g90", .hex(0x8d8d8d)),
         textPrimary: color("$text-primary", "$g90", .hex(0xf4f4f4)),
         textSecondary: color("$text-secondary", "$g90", .hex(0xc6c6c6)),
@@ -197,12 +186,7 @@ enum CarbonLook {
         // Gap #17: Carbon gives this shadow to menus, not to a panel. It has no token name of its own.
         menuShadow: CarbonToken(token: "menu box-shadow", source: docs + "core/components/menu/specifications/#color",
                                 value: CarbonShadow(x: 0, y: 2, blur: 6, spread: 0, color: .rgba(0, 0, 0, 0.2))),
-        heightXs: height("xs", 24),
-        heightSm: height("sm", 32),
         heightMd: height("md", 40),
-        heightLg: height("lg", 48),
-        heightXl: height("xl", 64),
-        height2xl: height("2xl", 80),
         // Gap #28: Carbon draws this border on a selected tile; the spec adds the `$layer-selected-01` background.
         selectedTileBorderWidth: CarbonToken(token: ".cds--tile--is-selected border", source: styles + "components/tile/_tile.scss", value: 1),
         searchBorderBottomWidth: CarbonToken(token: ".cds--search border-bottom", source: styles + "components/search/_search.scss", value: 1),

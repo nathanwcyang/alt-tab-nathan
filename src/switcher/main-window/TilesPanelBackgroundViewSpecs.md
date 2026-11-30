@@ -35,7 +35,7 @@ follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
   appears anywhere.
 - **Selected border inside** — with the selection beside other tiles, the 1px gutters stay visible on both
   sides of the selected border; the border never touches or doubles up with a neighbour.
-- **Type** — titles use IBM Plex Sans (look at the "a" and "g" against the system font) at 12, 14 and 16pt for Small, Medium and Large, regular weight,
+- **Type** — titles use SF Pro (the system font) with 0.5px letter spacing at 12, 14 and 16pt for Small, Medium and Large, regular weight,
   vertically centred in the tile. Long titles still truncate where set in Settings.
 - **Script fallback** — with windows titled in Chinese, Japanese, Korean and Arabic, the titles show readable text in
   macOS's fallback font, never empty boxes, and the row height does not change.
@@ -45,18 +45,18 @@ follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
   16pt, `#c6c6c6`, vertically centred on the title. On the selected row they turn `#f4f4f4`, and back when the
   selection moves on. Two icons on one row sit 4pt apart and never touch the title. Hover each icon: the
   tooltip still names its status.
-- **Space number** — with several Spaces, the Space slot shows a plain number ("2", "12") in IBM Plex Sans
+- **Space number** — with several Spaces, the Space slot shows a plain number ("2", "12") in SF Pro
   12pt, in the same color as the title, with no circle. A window on every Space still shows Upstream's star
   (Carbon has no icon for it).
 - **Dock badge** — with an app whose Dock icon has a badge (Mail with unread mail), its app icon carries a
-  red pill (`#fa4d56` in Gray 100, `#ff8389` in Gray 90) with white IBM Plex Sans 12pt digits, 16pt tall,
+  red pill (`#fa4d56` in Gray 100, `#ff8389` in Gray 90) with white SF Pro 12pt digits, 16pt tall,
   4pt of padding each side, on the icon's top-right corner as before. One digit is a near-circle; four digits
   stay a pill. A badge longer than four characters is an 8pt dot.
 - **Search field** — press the search shortcut in Titles. The field runs edge to edge just inside the outline,
   flush with the top and sides, 40pt tall, with no gap between it and the first row. It is `#262626` (Gray 90:
   `#393939`) with a 1px `#6f6f6f` (Gray 90: `#8d8d8d`) line along its bottom edge only, no rounded pill and no
   system bezel. The Carbon `Search` magnifier sits at the left in `#c6c6c6`, the placeholder "Search" is
-  `#f4f4f4` at 40% in IBM Plex Sans at the row's size, and typed text is `#f4f4f4`, vertically centred. While the
+  `#f4f4f4` at 40% in SF Pro at the row's size, and typed text is `#f4f4f4`, vertically centred. While the
   caret is in the field a 2px white (`#ffffff`) border shows on all four sides; it goes when search ends. The
   clear button still appears once text is typed. Typing, arrows, Esc and the search shortcut behave as before.
 - **Search matches** — type part of a title: the matched letters sit on a `#001d6c` (Gray 90: `#002d9c`) navy
@@ -79,16 +79,6 @@ follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
 - **Mixed shortcuts** — give one shortcut Titles and another Thumbnails. Alternate between them: Titles is
   Carbon every time and Thumbnails is Upstream's every time (glass, accent highlight, rounded tiles, icon
   shadows), with nothing left over from the other style.
-
-### Carbon theme picker (temporary, removed in ticket 12)
-
-- **Flip without restart** — in Settings > Appearance, the "Carbon theme" row sits under Theme. Summon Titles, dismiss,
-  pick Gray 90, summon again: panel `#262626` with a `#525252` outline, tiles `#393939`, hover `#474747`,
-  selection `#525252` with a `#f4f4f4` border. Pick Gray 100 and summon again: back to the Gray 100 colors above.
-  No restart in between.
-- **Persists across relaunch** — pick Gray 90, quit and relaunch AltTab: the picker still reads Gray 90 and Titles
-  opens in Gray 90.
-- **Only Titles** — with Thumbnails or App Icons, the picker changes nothing.
 
 ### Thumbnails and App Icons (Upstream)
 

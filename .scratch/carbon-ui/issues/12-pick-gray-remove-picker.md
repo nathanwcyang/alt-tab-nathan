@@ -6,9 +6,9 @@
 
 **Blocked by:** 09 (10 and 11 are wontfix: Titles only)
 
-**Status:** ready-for-human
+**Status:** done (Gray 100)
 
-- [ ] The owner's choice is recorded here
-- [ ] The switcher always uses the chosen gray. No picker, no preference key, no leftover stored value.
-- [ ] The losing gray's values are removed from the Carbon look module, or kept but unused, as the owner decides
-- [ ] Builds, and tests pass. One commit.
+- [x] The owner's choice is recorded here: **Gray 100**
+- [x] The switcher always uses the chosen gray. No picker, no preference key, no leftover stored value.
+- [x] The losing gray's values are kept in the Carbon look module (unused, still tested), so switching later is one line
+- [x] Builds, and tests pass. One commit.

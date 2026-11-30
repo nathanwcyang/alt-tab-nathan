@@ -91,6 +91,7 @@ struct CarbonMetrics {
     let panelOutlineWidth: CarbonToken<Double>
     let panelCornerRadius: CarbonToken<Double>
     let tileGutter: CarbonToken<Double>
+    let panelPadding: CarbonToken<Double>
 }
 
 enum CarbonLook {
@@ -174,7 +175,9 @@ enum CarbonLook {
         // Gap #16
         panelCornerRadius: CarbonToken(token: "panel corners (deviation)", source: spec + " gap #16", value: 0),
         // Gap #20: no Carbon spacing token is 1px.
-        tileGutter: CarbonToken(token: "tile gutter (deviation)", source: spec + " gap #20", value: 1)
+        tileGutter: CarbonToken(token: "tile gutter (deviation)", source: spec + " gap #20", value: 1),
+        // Gap #36: Carbon has no padding for a floating panel; rows run edge to edge, as in a Carbon menu.
+        panelPadding: CarbonToken(token: "panel padding (deviation)", source: spec + " gap #36", value: 0)
     )
 
     private static func color(_ token: String, _ themeMap: String, _ value: CarbonColor) -> CarbonToken<CarbonColor> {

@@ -200,6 +200,7 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 | 29 | Hover vs keyboard selection | Selection always wins; hover background only on other tiles; `$focus` unused |
 | 34 | Buttons at Small | Carbon's smallest button size, hidden if it doesn't fit |
 | 35 | Same icon for an action and its status | Allowed |
+| 36 | Panel padding between the outline and the rows | 0: rows run edge to edge just inside the 1px outline, as in a Carbon menu (found in the ticket 04 preview; Upstream's 18pt had been kept by mistake) |
 
 ## Testing Decisions
 

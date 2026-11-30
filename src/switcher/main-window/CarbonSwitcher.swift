@@ -23,6 +23,8 @@ enum CarbonSwitcher {
         Appearance.fontHeight = CGFloat(type.size)
         Appearance.font = NSFont.systemFont(ofSize: Appearance.fontHeight, weight: weight(type.weight))
         Appearance.edgeInsetsSize = CGFloat(tileLook(.resting).padding)
+        // Rows start just inside the panel outline, so the outline never covers the selected row's border (gap #36).
+        Appearance.windowPadding = CGFloat(CarbonLook.metrics.panelPadding.value + CarbonLook.metrics.panelOutlineWidth.value)
         Appearance.imagesShadowColor = nil
         Appearance.enablePanelShadow = false
     }

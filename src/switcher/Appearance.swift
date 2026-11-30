@@ -18,13 +18,13 @@ class Appearance {
 
     // size: constants
     static let maxHeightOnScreen = CGFloat(0.8)
-    static let interCellPadding = CGFloat(1)
+    static var interCellPadding: CGFloat { CarbonSwitcher.tileGutter ?? 1 }
     static let intraCellPadding = CGFloat(5)
     static let appIconLabelSpacing = CGFloat(2)
 
     // theme
     static var fontColor = NSColor.red
-    static var imagesShadowColor = NSColor.red // for icon, thumbnail and windowless images
+    static var imagesShadowColor: NSColor? = NSColor.red // for icon, thumbnail and windowless images
     static var material = LegacyMaterial.ultraDark
     static var highlightBorderWidth = CGFloat(3)
 
@@ -40,6 +40,7 @@ class Appearance {
     private static var currentStyle: AppearanceStylePreference { Preferences.effectiveAppearanceStyle(SwitcherSession.activeShortcutIndex) }
     private static var currentSize: AppearanceSizePreference { Preferences.effectiveAppearanceSize(SwitcherSession.activeShortcutIndex) }
     static var currentTheme: AppearanceThemePreference {
+        guard !CarbonSwitcher.isActive else { return .dark }
         let theme = Preferences.effectiveAppearanceTheme(SwitcherSession.activeShortcutIndex)
         return theme == .system ? NSAppearance.currentDrawing().getThemeName() : theme
     }
@@ -47,6 +48,7 @@ class Appearance {
     static func update() {
         updateSize()
         updateTheme()
+        CarbonSwitcher.applyToAppearance()
     }
 
     private static func updateSize() {
@@ -63,6 +65,7 @@ class Appearance {
         resolvedSize = size
         applyConcreteSize(size, isHorizontalScreen)
         updateFont()
+        CarbonSwitcher.applyToAppearance()
     }
 
     private static func applyConcreteSize(_ size: AppearanceSizePreference, _ isHorizontalScreen: Bool) {

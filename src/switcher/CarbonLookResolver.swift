@@ -55,6 +55,22 @@ enum CarbonLookResolver {
                               title: palette.textPrimary.value, font: font(size), padding: padding)
     }
 
+    /// Takes `Appearance.resolvedSize`, which has already turned `Auto` into a concrete size; `.auto` still
+    /// maps to `.large`, the size Upstream draws for it.
+    static func size(_ size: AppearanceSizePreference) -> CarbonSize {
+        switch size {
+            case .small: return .small
+            case .medium: return .medium
+            case .large, .auto: return .large
+        }
+    }
+
+    /// In points, rounded so a line box lands on whole points: Carbon publishes the multiple to five decimals,
+    /// so 14 × 1.28572 is 18.00008, which rounding up would turn into 19.
+    static func lineHeight(_ type: CarbonType) -> Double {
+        (type.size * type.lineHeight).rounded()
+    }
+
     static func font(_ size: CarbonSize) -> CarbonType {
         switch size {
             case .small: return CarbonLook.metrics.label01.value

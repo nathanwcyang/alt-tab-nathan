@@ -1,22 +1,61 @@
 # Switcher panel background — Specs
 
-No unit tests: `NSGlassEffectView` needs macOS 26 at runtime, and CI runs on macOS 15.
+No unit tests: `NSGlassEffectView` needs macOS 26 at runtime, and CI runs on macOS 15. The Carbon values
+themselves are unit-tested in `CarbonLookResolverTests.swift`.
 
 ## Summary
 
-The switcher panel's background is one of three effect views, picked by `requiredEffectViewKind()`:
-frosted (macOS 25 and earlier), regular glass, or the private clear-glass variant used by App Icons.
-`TilesView` caches one instance per kind and calls `updateAppearance()` on reuse, so anything that
-varies with style or size has to be re-applied there rather than at construction.
+The switcher panel's background is one of four views, picked by `requiredEffectViewKind()`: the Carbon
+panel for the Titles style (any macOS), frosted (macOS 25 and earlier), regular glass, or the private
+clear-glass variant used by App Icons. `TilesView` caches one instance per kind and calls
+`updateAppearance()` on reuse, so anything that varies with style or size has to be re-applied there rather
+than at construction.
+
+The Carbon panel (`CarbonSwitcher.swift`) is a solid `$background` with square corners and a 1px
+`$border-subtle-00` outline. The window's own shadow is off; the panel draws Carbon's menu shadow
+(`0 2px 6px rgba(0,0,0,.2)`) itself, inside a clear margin around the panel that `TilesView` adds to the
+window. The panel is always dark, whatever AltTab's Theme preference or the macOS appearance. Its tiles
+follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
 
 ## Manual scenarios
 
+### Titles (Carbon Gray 100)
+
+- **Solid panel over anything** — summon Titles at Small, Medium and Large over a pure white window and over
+  a busy photo. The panel is solid `#161616` with nothing showing through, square corners, and a 1px
+  `#393939` outline on all four sides. Tiles are `#262626`, 1px apart, with 16px padding around the icon and
+  title.
+- **Carbon shadow, not the system one** — around the panel there's only a soft, short shadow, slightly
+  heavier below than above (2px down, 6px blur, 20% black). There's no large macOS window shadow and the
+  shadow isn't clipped into a hard edge.
+- **Selection and hover** — the keyboard selection is `#393939` with a 1px `#f4f4f4` border drawn inside
+  the tile, and its title is `#f4f4f4`; other titles are `#c6c6c6`. Move the pointer over another tile: it
+  turns `#333333` only, with no border, while the selection keeps its look. Hover the selected tile: it
+  stays in the selected look. Cycle with Tab: the look follows instantly, with no fade. No focus ring
+  appears anywhere.
+- **Selected border inside** — with the selection beside other tiles, the 1px gutters stay visible on both
+  sides of the selected border; the border never touches or doubles up with a neighbour.
+- **Type** — titles use the system font at 12, 14 and 16pt for Small, Medium and Large, regular weight,
+  vertically centred in the tile. Long titles still truncate where set in Settings.
+- **No shadow under icons** — app icons and the Dock badge have no shadow.
+- **Always dark** — set AltTab's Theme preference to Light, then set macOS to light mode: the panel, its
+  scrollers and the search field all stay dark.
+- **Auto size** — with the size set to Auto, the switcher picks Small, Medium or Large to fit, and the
+  Carbon type and padding match the size it picked.
+- **Reduce Transparency and Increase Contrast** — turn each on and summon Titles: the panel looks the same.
+- **Non-Retina or scaled display** — the outline, gutters and selected border are crisp single lines.
+- **Mixed shortcuts** — give one shortcut Titles and another Thumbnails. Alternate between them: Titles is
+  Carbon every time and Thumbnails is Upstream's every time (glass, accent highlight, rounded tiles, icon
+  shadows), with nothing left over from the other style.
+
+### Thumbnails and App Icons (Upstream)
+
 - **Glass corners clip to the glass shape** — the backing layer clips to the same continuous corner
   radius as `NSGlassEffectView`, which bounds the rectangular corner artifacts of
-  [#5757](https://github.com/lwouis/alt-tab-macos/issues/5757). Summon and dismiss Titles and Thumbnails
-  repeatedly, switch between those styles (23pt and 43pt corners), and change App Icons sizes
-  (50pt, 55pt, 75pt corners). Inspect all four corners in light and dark appearances, including against
-  contrasting backgrounds. Selection, scrolling and search stay usable.
+  [#5757](https://github.com/lwouis/alt-tab-macos/issues/5757). Summon and dismiss Thumbnails
+  repeatedly (43pt corners), and change App Icons sizes (50pt, 55pt, 75pt corners). Inspect all four
+  corners in light and dark appearances, including against contrasting backgrounds. Selection, scrolling
+  and search stay usable.
 - **Recheck on later macOS builds** — this works around a rendering bug rather than identifying it.
   Disabling the window shadow, allowing glass layout, and clipping to a rectangle all failed to fix it.
   Confirm the artifact is still there before keeping the rounded clip.

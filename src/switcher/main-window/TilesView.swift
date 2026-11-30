@@ -298,6 +298,7 @@ class TilesView {
     private static let labelHeightProbe = TileTitleView(font: Appearance.font)
 
     static func labelLineHeight() -> CGFloat {
+        if let lineHeight = CarbonSwitcher.lineHeight { return lineHeight }
         labelHeightProbe.font = Appearance.font
         labelHeightProbe.stringValue = "Ag"
         return labelHeightProbe.cell!.cellSize.height
@@ -392,6 +393,7 @@ class TilesView {
         view.indexInRecycledViews = indexInRecycledViews
         guard view.frame != .zero else { return }
         view.drawHighlight()
+        if CarbonSwitcher.isActive { CarbonSwitcher.repaint(view) }
         let underLayer = TilesView.thumbnailUnderLayer
         let selectedIndex = SwitcherSession.current?.selectedIndex ?? 0
         guard selectedIndex >= 0, selectedIndex < recycledViews.count else { return }
@@ -588,10 +590,11 @@ class TilesView {
             frameHeight = frameHeight - Appearance.intraCellPadding - labelHeight
             originY = originY - Appearance.intraCellPadding - labelHeight
         }
-        contentView.frame.size = NSSize(width: frameWidth, height: frameHeight)
+        let margin = CarbonPanelView.shadowMargin(contentView)
+        contentView.frame.size = NSSize(width: frameWidth + margin * 2, height: frameHeight + margin * 2)
         let host = contentView.hostView
         if host !== contentView {
-            host.frame = CGRect(origin: .zero, size: NSSize(width: frameWidth, height: frameHeight))
+            host.frame = CGRect(origin: CGPoint(x: margin, y: margin), size: NSSize(width: frameWidth, height: frameHeight))
         }
         let scrollHeight = max(0, min(maxY, heightMax) - appIconsBottomViewportPadding * 2)
         scrollView.frame.size = NSSize(width: TilesView.thumbnailsWidth, height: scrollHeight)

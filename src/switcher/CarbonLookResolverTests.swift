@@ -101,6 +101,19 @@ final class CarbonLookResolverTests: XCTestCase {
         XCTAssertEqual(CarbonLookResolver.font(.large), CarbonType(size: 16, weight: 400, lineHeight: 1.375, letterSpacing: 0))
     }
 
+    func testSizeMapping() {
+        XCTAssertEqual(CarbonLookResolver.size(.small), .small)
+        XCTAssertEqual(CarbonLookResolver.size(.medium), .medium)
+        XCTAssertEqual(CarbonLookResolver.size(.large), .large)
+        XCTAssertEqual(CarbonLookResolver.size(.auto), .large)
+    }
+
+    func testLineHeightInPoints() {
+        XCTAssertEqual(CarbonLookResolver.lineHeight(CarbonLookResolver.font(.small)), 16)
+        XCTAssertEqual(CarbonLookResolver.lineHeight(CarbonLookResolver.font(.medium)), 18)
+        XCTAssertEqual(CarbonLookResolver.lineHeight(CarbonLookResolver.font(.large)), 22)
+    }
+
     func testPanel() {
         for (theme, background, outline) in [(CarbonTheme.gray100, 0x161616, 0x393939), (.gray90, 0x262626, 0x525252)] {
             let panel = CarbonLookResolver.panel(theme)

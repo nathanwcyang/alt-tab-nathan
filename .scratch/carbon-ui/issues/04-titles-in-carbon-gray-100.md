@@ -12,7 +12,7 @@
 - [ ] The keyboard selection is obvious at a glance. Hovering another tile shows only the hover background.
 - [ ] The switcher stays dark with the Theme preference set to Light, and with macOS in light mode
 - [ ] Thumbnails and App Icons are unchanged from Upstream
-- [ ] Changes to Upstream's files are only small hooks. The values all live in the Carbon look module.
-- [ ] The panel background Specs.md manual scenarios are rewritten for the Carbon panel, for Titles
+- [x] Changes to Upstream's files are only small hooks. The values all live in the Carbon look module.
+- [x] The panel background Specs.md manual scenarios are rewritten for the Carbon panel, for Titles
 - [ ] The switcher with 30+ windows opens no slower than before
-- [ ] Builds, and tests pass. One commit.
+- [x] Builds, and tests pass. One commit.

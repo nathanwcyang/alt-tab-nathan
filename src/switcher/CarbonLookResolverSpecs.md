@@ -8,7 +8,8 @@ package and file, a carbondesignsystem.com URL, or a numbered gap decision in `.
 The only allowed origin of a value is `.scratch/carbon-ui/token-table.md`.
 
 `CarbonLookResolver` turns (Carbon theme, switcher style, switcher size, tile state) into the values the
-views draw. It is pure Foundation, so it runs in the `unit-tests` target on CI. Nothing in the app reads it yet.
+views draw. It is pure Foundation, so it runs in the `unit-tests` target on CI. `CarbonSwitcher.swift` applies
+it to the Titles style; the other styles don't read it yet.
 
 ## Behavior & edge cases
 
@@ -24,8 +25,10 @@ views draw. It is pure Foundation, so it runs in the `unit-tests` target on CI. 
   with Carbon's weight, line height (a multiple of the size) and letter spacing (gap #21).
 - **Padding:** `$spacing-05` (16) on every tile, every style and size (gap #27).
 - **Style:** an input, but every style resolves the same today.
-- **Size:** `CarbonSize` has only small, medium and large. AltTab's `Auto` size has no Carbon mapping here;
-  the caller decides which of the three it uses.
+- **Size:** `CarbonSize` has only small, medium and large. `size(_:)` maps AltTab's size after `Auto` is
+  resolved; a leftover `.auto` maps to `.large`, as Upstream draws it.
+- **Line height in points:** size × Carbon's multiple, rounded to a whole point (16, 18, 22). Rounding, not
+  rounding up: 14 × 1.28572 is 18.00008.
 - **Always dark:** neither the macOS appearance nor AltTab's Theme preference is an input.
 - **Panel:** `$background`, a 1px `$border-subtle-00` outline (gap #18), square corners (gap #16), and
   Carbon's menu shadow `0 2px 6px 0 rgba(0,0,0,.2)` (gap #17).
@@ -41,4 +44,6 @@ Mirrors `CarbonLookResolverTests.swift` 1:1.
 - **testEveryStyleSizeAndState** — theme × style × size × state returns the expected background, border, border width, title color, font size and padding.
 - **testSelectedWinsOverHovered** — hovered and selected resolves as selected, and looks identical to selected.
 - **testTypeMapping** — Small, Medium and Large map to label-01, body-compact-01 and body-compact-02 with their full type values.
+- **testSizeMapping** — Small, Medium and Large map to themselves; Auto maps to Large.
+- **testLineHeightInPoints** — Small, Medium and Large give 16, 18 and 22 points.
 - **testPanel** — each theme's panel background, outline, outline width, corners and shadow.

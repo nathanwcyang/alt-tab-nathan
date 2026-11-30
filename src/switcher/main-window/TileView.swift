@@ -85,6 +85,7 @@ class TileView: FlippedView {
         updateValues(element, index)
         updateSizes(newHeight)
         updatePositions()
+        CarbonSwitcher.paint(self)
         applySearchHighlight()
     }
 
@@ -169,7 +170,7 @@ class TileView: FlippedView {
         applyCurrentStyle()
     }
 
-    private func applyShadows() {
+    func applyShadows() {
         thumbnail.applyShadow(TileView.makeThumbnailShadow(Appearance.imagesShadowColor))
         appIcon.applyShadow(TileView.makeAppIconShadow(Appearance.imagesShadowColor))
         dockLabelIcon.shadow = TileView.makeShadow(Appearance.imagesShadowColor)
@@ -359,7 +360,7 @@ class TileView: FlippedView {
         mouseMovedCallback = { () -> Void in Windows.updateSelectedAndHoveredWindowIndex(index, true) }
     }
 
-    private func applySearchHighlight() {
+    func applySearchHighlight() {
         let attributes = baseTitleAttributes()
         let query = Search.normalizedQuery(SwitcherSession.current?.searchQuery ?? "")
         let hasAppMatch = window_?.swAppMatchSpan != nil
@@ -418,7 +419,7 @@ class TileView: FlippedView {
         paragraphStyle.alignment = label.alignment
         paragraphStyle.baseWritingDirection = .leftToRight
         paragraphStyle.lineBreakMode = forceClipping ? .byClipping : label.lineBreakMode
-        return [.foregroundColor: Appearance.fontColor, .font: Appearance.font, .paragraphStyle: paragraphStyle]
+        return CarbonSwitcher.titleAttributes(self, [.foregroundColor: Appearance.fontColor, .font: Appearance.font, .paragraphStyle: paragraphStyle])
     }
 
     /// The title the tile draws is built from the app name, the window title, or both joined by " - ",
@@ -669,6 +670,7 @@ class TileView: FlippedView {
     }
 
     static func makeShadow(_ color: NSColor?) -> NSShadow? {
+        guard let color else { return nil }
         let shadow = NSShadow()
         shadow.shadowColor = color
         shadow.shadowOffset = .zero

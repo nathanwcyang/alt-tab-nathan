@@ -85,9 +85,11 @@ enum EffectViewKind {
     case frosted
     case liquidGlassRegular
     case liquidGlassClear
+    case carbon
 }
 
 func requiredEffectViewKind() -> EffectViewKind {
+    if CarbonSwitcher.isActive { return .carbon }
     if #available(macOS 26.0, *) {
         if Preferences.effectiveAppearanceStyle(SwitcherSession.activeShortcutIndex) == .appIcons,
            LiquidGlass.canUsePrivateLook {
@@ -118,6 +120,7 @@ private func makeGlassEffectView(clear: Bool) -> NSGlassEffectView {
 }
 
 func makeEffectView(for kind: EffectViewKind) -> EffectView {
+    if kind == .carbon { return CarbonPanelView() }
     if #available(macOS 26.0, *) {
         switch kind {
             case .liquidGlassClear:
@@ -130,7 +133,7 @@ func makeEffectView(for kind: EffectViewKind) -> EffectView {
                     }
                 }
                 return makeGlassEffectView(clear: false)
-            case .frosted:
+            case .frosted, .carbon:
                 break
         }
     }

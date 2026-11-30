@@ -21,7 +21,7 @@ class TileUnderLayer: CALayer {
     }
 
     private func updateLayer(_ highlightLayer: CALayer, for view: TileView?, isFocused: Bool) {
-        guard let view, view.frame != .zero else {
+        guard let view, view.frame != .zero, !CarbonSwitcher.isActive else {
             highlightLayer.isHidden = true
             return
         }

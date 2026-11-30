@@ -44,6 +44,7 @@ extension App {
 }
 
 enum AppearanceStylePreference: CaseIterable { case thumbnails, appIcons, titles }
+enum AppearanceSizePreference: CaseIterable { case small, medium, large, auto }
 extension Preferences {
     static var appearanceStyle: AppearanceStylePreference { .thumbnails }
     static func effectiveAppearanceStyle(_ index: Int) -> AppearanceStylePreference { appearanceStyle }

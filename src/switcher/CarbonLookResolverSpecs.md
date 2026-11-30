@@ -14,8 +14,8 @@ it to the Titles style; the other styles don't read it yet.
 ## Behavior & edge cases
 
 - **Tile background:** resting `$layer-01`, hovered `$layer-hover-01`, selected `$layer-selected-01` (gap #28).
-- **Tile border:** only a selected tile has one: 1px `$link-primary` (Carbon Blue 40, gap #45), drawn inside the tile so it
-  never touches a neighbour. Resting and hovered tiles return no border and width 0.
+- **Tile border:** only a selected tile has one: 1px `$link-primary` (Carbon Blue 40, gap #45), drawn over the 1px gaps to neighbouring rows (gap #46, see CarbonSwitcher),
+  so it replaces the dark line between it and each neighbour. Resting and hovered tiles return no border and width 0.
 - **Selection wins:** `state(isSelected:isHovered:)` returns `.selected` whenever the tile is selected, so a
   tile is never drawn both hovered and selected (gap #29).
 - **`$focus` is never produced.** The keyboard selection is shown by the selected style alone (gap #29).

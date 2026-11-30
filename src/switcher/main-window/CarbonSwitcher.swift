@@ -46,10 +46,9 @@ enum CarbonSwitcher {
     static func paint(_ tile: TileView) {
         let look = isActive ? tileLook(state(tile)) : nil
         tile.layer!.backgroundColor = look?.background.cgColor
-        // CALayer draws its border inside its bounds, so the selected border never reaches a neighbour (gap #28).
-        tile.layer!.borderColor = look?.border?.cgColor
-        tile.layer!.borderWidth = CGFloat(look?.borderWidth ?? 0)
+        tile.layer!.borderWidth = 0
         paintIconBlock(tile, look != nil)
+        paintSelectionBorder(tile, look)
         if (tile.appIcon.shadowOpacity == 0) != (Appearance.imagesShadowColor == nil) { tile.applyShadows() }
     }
 
@@ -211,6 +210,27 @@ enum CarbonSwitcher {
     /// Gap #41: the icon block keeps the tile's 16px (`$spacing-05`) around the icon, then 16px more to the title,
     /// as Carbon's Contained List spaces a row's icon. `nil` keeps Upstream's 2pt.
     static var iconLabelGap: CGFloat? { isActive ? CGFloat(CarbonLook.metrics.spacing05.value * 2) : nil }
+
+    // MARK: - Selected border (gap #46)
+
+    private static let selectionBorderName = "carbonSelectionBorder"
+
+    /// The selected row's border is drawn 1px past the row, over the gutter to each neighbouring row, so the blue
+    /// line takes the place of the dark gutter line. At the list's first and last rows it stays inside the row,
+    /// since there is no gutter there to cover. It sits above the icon block and the icon.
+    private static func paintSelectionBorder(_ tile: TileView, _ look: CarbonTileLook?) {
+        let existing = tile.layer!.sublayers?.first { $0.name == selectionBorderName }
+        guard let look, let color = look.border, let document = tile.superview else { existing?.removeFromSuperlayer(); return }
+        let border = existing ?? { let layer = CALayer(); layer.name = selectionBorderName; layer.zPosition = 1; tile.layer!.addSublayer(layer); return layer }()
+        let gutter = CGFloat(CarbonLook.metrics.tileGutter.value)
+        let grown = tile.frame.insetBy(dx: 0, dy: -gutter).intersection(document.bounds.insetBy(dx: 0, dy: gutter))
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        border.borderColor = color.cgColor
+        border.borderWidth = CGFloat(look.borderWidth)
+        border.frame = tile.convert(grown.isNull ? tile.frame : grown, from: document)
+        CATransaction.commit()
+    }
 
     // MARK: - Icon block (gap #42)
 

@@ -209,6 +209,7 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 | 43 | Outline around the panel (reverses #18) | None: the rows run to the panel edge; only the 1px gaps between rows remain |
 | 44 | Letter spacing with SF Pro | 0.5px at every size, picked by eye from rendered samples because SF Pro read cramped at 12–16pt (Carbon's own 0.32px still felt tight); not a Carbon value |
 | 45 | Selected row color (decided early, from ticket 09) | Option C: `$layer-selected-01` fill with a 1px `$link-primary` border (Carbon Blue 40, `#78a9ff`) |
+| 46 | Selected border vs the 1px gaps | The selected row's border extends 1px over the gap to each neighbouring row, replacing the dark line above and below; at the first and last rows it stays inside the row |
 | 36 | Panel padding between the outline and the rows | 0: rows run edge to edge just inside the 1px outline, as in a Carbon menu (found in the ticket 04 preview; Upstream's 18pt had been kept by mistake) |
 
 ## Testing Decisions

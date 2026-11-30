@@ -8,14 +8,14 @@ final class CarbonLookResolverTests: XCTestCase {
             "$layer-selected-inverse": 0xf4f4f4, "$border-subtle-00": 0x393939, "$border-subtle-01": 0x525252,
             "$border-strong-01": 0x6f6f6f, "$text-primary": 0xf4f4f4, "$text-secondary": 0xc6c6c6,
             "$icon-primary": 0xf4f4f4, "$icon-secondary": 0xc6c6c6, "$field-01": 0x262626,
-            "$highlight": 0x001d6c, "$support-error": 0xfa4d56, "$text-on-color": 0xffffff,
+            "$highlight": 0x001d6c, "$focus": 0xffffff, "$support-error": 0xfa4d56, "$text-on-color": 0xffffff,
         ],
         .gray90: [
             "$background": 0x262626, "$layer-01": 0x393939, "$layer-hover-01": 0x474747, "$layer-selected-01": 0x525252,
             "$layer-selected-inverse": 0xf4f4f4, "$border-subtle-00": 0x525252, "$border-subtle-01": 0x6f6f6f,
             "$border-strong-01": 0x8d8d8d, "$text-primary": 0xf4f4f4, "$text-secondary": 0xc6c6c6,
             "$icon-primary": 0xf4f4f4, "$icon-secondary": 0xc6c6c6, "$field-01": 0x393939,
-            "$highlight": 0x002d9c, "$support-error": 0xff8389, "$text-on-color": 0xffffff,
+            "$highlight": 0x002d9c, "$focus": 0xffffff, "$support-error": 0xff8389, "$text-on-color": 0xffffff,
         ],
     ]
     private let tableTranslucent: [String: CarbonColor] = [
@@ -128,10 +128,46 @@ final class CarbonLookResolverTests: XCTestCase {
 
     func testIconsAreTheTableNamesAndBundledTemplates() {
         let icons = CarbonLook.icons
-        XCTAssertEqual([icons.viewOff.token, icons.minimize.token, icons.maximize.token], ["ViewOff", "Minimize", "Maximize"])
-        for icon in [icons.viewOff, icons.minimize, icons.maximize] {
+        XCTAssertEqual([icons.viewOff.token, icons.minimize.token, icons.maximize.token, icons.search.token], ["ViewOff", "Minimize", "Maximize", "Search"])
+        for icon in [icons.viewOff, icons.minimize, icons.maximize, icons.search] {
             XCTAssertTrue(icon.source.hasPrefix("@carbon/icons@11.92.0 svg/16/"), icon.token)
             XCTAssertTrue(icon.value.hasSuffix("Template"), icon.token)
+        }
+    }
+
+    func testSearchField() {
+        for (theme, field, border, highlight) in [(CarbonTheme.gray100, 0x262626, 0x6f6f6f, 0x001d6c), (.gray90, 0x393939, 0x8d8d8d, 0x002d9c)] {
+            for size in CarbonSize.allCases {
+                let look = CarbonLookResolver.search(theme, size)
+                let label = "\(theme) \(size)"
+                XCTAssertEqual(look.background, .hex(field), label)
+                XCTAssertEqual(look.border, .hex(border), label)
+                XCTAssertEqual(look.borderWidth, 1, label)
+                XCTAssertEqual(look.focusBorder, .hex(0xffffff), label)
+                XCTAssertEqual(look.focusBorderWidth, 2, label)
+                XCTAssertEqual(look.text, .hex(0xf4f4f4), label)
+                XCTAssertEqual(look.placeholder, .rgba(244, 244, 244, 0.4), label)
+                XCTAssertEqual(look.icon, .hex(0xc6c6c6), label)
+                XCTAssertEqual(look.font, CarbonLookResolver.font(size), label)
+                XCTAssertEqual(look.height, 40, label)
+                XCTAssertEqual(look.padding, 0, label)
+            }
+            XCTAssertEqual(CarbonLookResolver.searchMatch(theme, isSelected: false).background, .hex(highlight), "\(theme)")
+        }
+    }
+
+    func testSearchMatch() {
+        for theme in CarbonTheme.allCases {
+            for selected in [false, true] {
+                let look = CarbonLookResolver.searchMatch(theme, isSelected: selected)
+                XCTAssertEqual(look.background, CarbonLook.palette(theme).highlight.value, "\(theme) \(selected)")
+                XCTAssertNil(look.foreground, "title color stays as it is")
+                XCTAssertNil(look.weight)
+            }
+            let resting = CarbonLookResolver.searchMatch(theme, isSelected: false, selectedRowUsesHighlight: true)
+            XCTAssertEqual(resting, CarbonLookResolver.searchMatch(theme, isSelected: false), "only the selected row changes")
+            let bold = CarbonLookResolver.searchMatch(theme, isSelected: true, selectedRowUsesHighlight: true)
+            XCTAssertEqual(bold, CarbonSearchMatchLook(background: nil, foreground: .hex(0xf4f4f4), weight: 600), "\(theme)")
         }
     }
 

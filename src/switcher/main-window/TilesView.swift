@@ -14,7 +14,7 @@ class TilesView {
     static var contentView: EffectView!
     static var currentEffectViewKind: EffectViewKind?
     private static var cachedEffectViews: [EffectViewKind: EffectView] = [:]
-    static var searchField = NSSearchField(frame: NSRect(x: 0, y: 0, width: 320, height: 30))
+    static var searchField = SwitcherSearchField(frame: NSRect(x: 0, y: 0, width: 320, height: 30))
     static var noWindowLabel = NSTextField(labelWithString: NSLocalizedString("No Window", comment: ""))
     private(set) static var searchMode: SearchMode = .off
     static var rows = [[TileView]]()
@@ -572,8 +572,9 @@ class TilesView {
     }
 
     private static func layoutParentViews(_ maxX: CGFloat, _ widthMax: CGFloat, _ maxY: CGFloat, _ labelHeight: CGFloat) {
-        let searchBarHeight = searchBarHeight()
-        let searchBottomPadding = CGFloat(10)
+        searchField.applyLook()
+        let searchBarHeight = CarbonSwitcher.searchHeight ?? searchBarHeight()
+        let searchBottomPadding = CarbonSwitcher.searchPadding ?? CGFloat(10)
         let searchReservedHeight = searchMode == .off ? 0 : searchBarHeight + searchBottomPadding
         let heightMax = max(0, TilesPanel.maxThumbnailsHeight() - searchReservedHeight)
         let minSearchWidth = min(widthMax, 320)
@@ -604,7 +605,7 @@ class TilesView {
             if searchField.superview !== host {
                 host.addSubview(searchField)
             }
-            let searchWidth = minSearchWidth
+            let searchWidth = CarbonSwitcher.searchWidth(TilesView.thumbnailsWidth) ?? minSearchWidth
             searchField.frame.size = NSSize(width: searchWidth, height: searchBarHeight)
             let searchX = originX + (TilesView.thumbnailsWidth - searchWidth) * 0.5
             searchField.frame.origin = CGPoint(x: searchX, y: frameHeight - Appearance.windowPadding - searchBarHeight)

@@ -12,6 +12,7 @@
 		E1B200000000000000000004 /* carbon-view-offTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = E1B200000000000000000003 /* carbon-view-offTemplate.pdf */; };
 		E1B200000000000000000006 /* carbon-minimizeTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = E1B200000000000000000005 /* carbon-minimizeTemplate.pdf */; };
 		E1B200000000000000000008 /* carbon-maximizeTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = E1B200000000000000000007 /* carbon-maximizeTemplate.pdf */; };
+		E1B20000000000000000000B /* carbon-searchTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = E1B20000000000000000000A /* carbon-searchTemplate.pdf */; };
 		E1B100000000000000000004 /* IBMPlexSans-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = E1B100000000000000000003 /* IBMPlexSans-SemiBold.otf */; };
 		E1B100000000000000000002 /* IBMPlexSans-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = E1B100000000000000000001 /* IBMPlexSans-Regular.otf */; };
 		A11420261114000000000005 /* StatusItemLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11420261114000000000001 /* StatusItemLifecycleTests.swift */; };
@@ -308,6 +309,7 @@
 		BF0C8E16F38203AEC71E062B /* TableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0C8343C1F6FCA82552DCB7 /* TableView.swift */; };
 		BF0C8E366BC25171C0A3881C /* ApplicationServices.HIServices.framework.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0C8C5C0FF5D567BF190DE5 /* ApplicationServices.HIServices.framework.swift */; };
 		CA4B00000000000000000032 /* CarbonSwitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4B00000000000000000031 /* CarbonSwitcher.swift */; };
+		CA4B00000000000000000042 /* CarbonSearchField.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4B00000000000000000041 /* CarbonSearchField.swift */; };
 		BF0C8E5F4E4D5F7DAEE07C20 /* TilesPanelBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0C82817AEE4AF34D03CA9D /* TilesPanelBackgroundView.swift */; };
 		BF0C8F40C2D0FF7601D926D3 /* LightweightTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0C8363D45FECB8D6F8DCD5 /* LightweightTimer.swift */; };
 		BF0C8F8F1B7A3C4D5E6F7082 /* ContextMenuEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0C8F8E1B7A3C4D5E6F7081 /* ContextMenuEvents.swift */; };
@@ -528,6 +530,7 @@
 		E1B200000000000000000003 /* carbon-view-offTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "carbon-view-offTemplate.pdf"; sourceTree = "<group>"; };
 		E1B200000000000000000005 /* carbon-minimizeTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "carbon-minimizeTemplate.pdf"; sourceTree = "<group>"; };
 		E1B200000000000000000007 /* carbon-maximizeTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "carbon-maximizeTemplate.pdf"; sourceTree = "<group>"; };
+		E1B20000000000000000000A /* carbon-searchTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "carbon-searchTemplate.pdf"; sourceTree = "<group>"; };
 		E1B100000000000000000003 /* IBMPlexSans-SemiBold.otf */ = {isa = PBXFileReference; lastKnownFileType = file.otf; path = "IBMPlexSans-SemiBold.otf"; sourceTree = "<group>"; };
 		E1B100000000000000000001 /* IBMPlexSans-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file.otf; path = "IBMPlexSans-Regular.otf"; sourceTree = "<group>"; };
 		A11420261114000000000002 /* StatusItemLifecycleSpecs.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = StatusItemLifecycleSpecs.md; sourceTree = "<group>"; };
@@ -723,6 +726,7 @@
 		BF0C82009DCCA86287730F13 /* th */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = th; path = InfoPlist.strings; sourceTree = "<group>"; };
 		BF0C822D3BEDAB1F1C9F775E /* ScreensEvents.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScreensEvents.swift; sourceTree = "<group>"; };
 		CA4B00000000000000000031 /* CarbonSwitcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonSwitcher.swift; sourceTree = "<group>"; };
+		CA4B00000000000000000041 /* CarbonSearchField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonSearchField.swift; sourceTree = "<group>"; };
 		BF0C82817AEE4AF34D03CA9D /* TilesPanelBackgroundView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TilesPanelBackgroundView.swift; sourceTree = "<group>"; };
 		BF0C829EAA93A4C4ADB42CF8 /* Mocks.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Mocks.swift; sourceTree = "<group>"; };
 		BF0C82C381FCBCF8109735AC /* pl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = pl; path = InfoPlist.strings; sourceTree = "<group>"; };
@@ -1322,6 +1326,7 @@
 				E1B200000000000000000003 /* carbon-view-offTemplate.pdf */,
 				E1B200000000000000000005 /* carbon-minimizeTemplate.pdf */,
 				E1B200000000000000000007 /* carbon-maximizeTemplate.pdf */,
+				E1B20000000000000000000A /* carbon-searchTemplate.pdf */,
 			);
 			path = carbon;
 			sourceTree = "<group>";
@@ -1763,6 +1768,7 @@
 			children = (
 				BF0C82817AEE4AF34D03CA9D /* TilesPanelBackgroundView.swift */,
 				CA4B00000000000000000031 /* CarbonSwitcher.swift */,
+				CA4B00000000000000000041 /* CarbonSearchField.swift */,
 				D04BA653BD073CB58E2CFC93 /* TilesPanel.swift */,
 				D04BAD1297730B191E96E7FE /* TileTitleView.swift */,
 				D04BA1DF8CAB2FAB7FE9244B /* TileFontIconView.swift */,
@@ -2173,6 +2179,7 @@
 				E1B200000000000000000004 /* carbon-view-offTemplate.pdf in Resources */,
 				E1B200000000000000000006 /* carbon-minimizeTemplate.pdf in Resources */,
 				E1B200000000000000000008 /* carbon-maximizeTemplate.pdf in Resources */,
+				E1B20000000000000000000B /* carbon-searchTemplate.pdf in Resources */,
 				E1B100000000000000000004 /* IBMPlexSans-SemiBold.otf in Resources */,
 				E1B100000000000000000002 /* IBMPlexSans-Regular.otf in Resources */,
 				D04BACA938C98E0A83C9ED6F /* InfoPlist.strings in Resources */,
@@ -2680,6 +2687,7 @@
 				BF0CA0029999AAAABBBB0001 /* QaSheetAnimation.swift in Sources */,
 				BF0C8E5F4E4D5F7DAEE07C20 /* TilesPanelBackgroundView.swift in Sources */,
 				CA4B00000000000000000032 /* CarbonSwitcher.swift in Sources */,
+				CA4B00000000000000000042 /* CarbonSearchField.swift in Sources */,
 				BF0C8AD478399D2E97AE3FB4 /* CustomRecorderControlTestable.swift in Sources */,
 				BF0C8A5FA46C5E74A071FF4C /* ScrollwheelEvents.swift in Sources */,
 				BF0C82E9AB495AAAA182764A /* CursorEvents.swift in Sources */,

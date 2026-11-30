@@ -10,5 +10,5 @@
 
 - [ ] The search field matches the Carbon Search spec in both grays
 - [ ] Matched letters stand out on resting, hovered and selected tiles
-- [ ] Search behaviour is unchanged (existing search tests pass)
-- [ ] Builds, and tests pass. One commit.
+- [x] Search behaviour is unchanged (existing search tests pass)
+- [x] Builds, and tests pass. One commit.

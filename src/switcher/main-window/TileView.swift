@@ -381,7 +381,7 @@ class TileView: FlippedView {
                 appIconHighlight.frame = rect
                 appIconHighlight.cornerRadius = rect.height * 0.3237
             }
-            appIconHighlight.backgroundColor = Appearance.searchMatchHighlightColor.cgColor
+            appIconHighlight.backgroundColor = (CarbonSwitcher.searchHighlightColor ?? Appearance.searchMatchHighlightColor).cgColor
         }
         if query.isEmpty {
             label.attributedStringValue = NSAttributedString(string: fullTitle, attributes: attributes)
@@ -401,17 +401,21 @@ class TileView: FlippedView {
         }
         let attributed = NSMutableAttributedString(string: truncation.text, attributes: clippingAttributes)
         for range in visibleHighlightRanges(truncation.visibleToOriginal, highlightedIndexes, offsets) {
-            attributed.addAttribute(TileTitleView.searchHighlightBackgroundKey, value: Appearance.searchMatchHighlightColor, range: range)
-            attributed.addAttribute(.foregroundColor, value: Appearance.searchMatchForegroundColor, range: range)
+            markSearchMatch(attributed, range)
         }
         let visibleOriginalIndexes = Set(truncation.visibleToOriginal.compactMap { $0 })
         let hasHiddenHighlights = highlightedIndexes.contains { !visibleOriginalIndexes.contains($0) }
         if hasHiddenHighlights, let ellipsisIndex = truncation.ellipsisIndex {
             let range = NSRange(location: offsets[ellipsisIndex], length: offsets[ellipsisIndex + 1] - offsets[ellipsisIndex])
-            attributed.addAttribute(TileTitleView.searchHighlightBackgroundKey, value: Appearance.searchMatchHighlightColor, range: range)
-            attributed.addAttribute(.foregroundColor, value: Appearance.searchMatchForegroundColor, range: range)
+            markSearchMatch(attributed, range)
         }
         label.attributedStringValue = attributed
+    }
+
+    private func markSearchMatch(_ attributed: NSMutableAttributedString, _ range: NSRange) {
+        guard !CarbonSwitcher.markSearchMatch(attributed, range, self) else { return }
+        attributed.addAttribute(TileTitleView.searchHighlightBackgroundKey, value: Appearance.searchMatchHighlightColor, range: range)
+        attributed.addAttribute(.foregroundColor, value: Appearance.searchMatchForegroundColor, range: range)
     }
 
     private func baseTitleAttributes(_ forceClipping: Bool = false) -> [NSAttributedString.Key: Any] {

@@ -52,6 +52,18 @@ follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
   red pill (`#fa4d56` in Gray 100, `#ff8389` in Gray 90) with white IBM Plex Sans 12pt digits, 16pt tall,
   4pt of padding each side, on the icon's top-right corner as before. One digit is a near-circle; four digits
   stay a pill. A badge longer than four characters is an 8pt dot.
+- **Search field** — press the search shortcut in Titles. The field runs edge to edge just inside the outline,
+  flush with the top and sides, 40pt tall, with no gap between it and the first row. It is `#262626` (Gray 90:
+  `#393939`) with a 1px `#6f6f6f` (Gray 90: `#8d8d8d`) line along its bottom edge only, no rounded pill and no
+  system bezel. The Carbon `Search` magnifier sits at the left in `#c6c6c6`, the placeholder "Search" is
+  `#f4f4f4` at 40% in IBM Plex Sans at the row's size, and typed text is `#f4f4f4`, vertically centred. While the
+  caret is in the field a 2px white (`#ffffff`) border shows on all four sides; it goes when search ends. The
+  clear button still appears once text is typed. Typing, arrows, Esc and the search shortcut behave as before.
+- **Search matches** — type part of a title: the matched letters sit on a `#001d6c` (Gray 90: `#002d9c`) navy
+  chip with the title color unchanged and no yellow anywhere, on a resting row, a hovered row and the selected
+  row (`#393939`), and when an app name matches the halo behind its icon is navy too. Letters stay readable.
+- **Back to Upstream (search)** — in Thumbnails or App Icons the search field is the system pill and matches
+  are yellow with dark text, as before.
 - **Icon sharpness** — on Retina and on a non-Retina or scaled display, the status icons have clean edges
   with no blur or jaggies at every size.
 - **No hover buttons** — the Titles style still shows no close / minimize / full-screen / quit buttons on

@@ -31,6 +31,14 @@ it to the Titles style; the other styles don't read it yet.
   (12px, the badge's own type style), `$spacing-02` inline padding, `$spacing-01` bottom padding, min size
   `$spacing-03` (8), max height `$spacing-05` (16). With text it is 16 tall and text width + 8 wide (rounded
   up), at least 8; without text it is Carbon's 8 × 8 dot.
+- **Search field:** `$field-01` background, a 1px `$border-strong-01` bottom border, `$text-primary` text,
+  `$text-placeholder` placeholder, `$icon-secondary` magnifier, and a 2px `$focus` border while the field has the
+  caret (`focus-outline('outline')`). Height is `md`, 40: Carbon's default Search size, and the nearest to
+  AltTab's own bar (28 on macOS 13-15, 36 on 26). Type is the same Carbon style as the rows. No padding around the
+  field: Carbon gives none for a search field in a panel, so it sits flush like the rows (gap #36).
+- **Search match:** matched letters get a `$highlight` background and keep the title color (gap #25). If the
+  selected row ever becomes a `$highlight` fill (`selectedRowUsesHighlight`), only that row's matches turn
+  SemiBold (600) in `$text-primary` instead, because a `$highlight` chip would vanish on it.
 - **Padding:** `$spacing-05` (16) on every tile, every style and size (gap #27).
 - **Style:** an input, but every style resolves the same today.
 - **Size:** `CarbonSize` has only small, medium and large. `size(_:)` maps AltTab's size after `Auto` is
@@ -55,7 +63,9 @@ Mirrors `CarbonLookResolverTests.swift` 1:1.
 - **testSizeMapping** — Small, Medium and Large map to themselves; Auto maps to Large.
 - **testLineHeightInPoints** — Small, Medium and Large give 16, 18 and 22 points.
 - **testPanel** — each theme's panel background, outline, outline width, corners and shadow.
-- **testIconsAreTheTableNamesAndBundledTemplates** — the icons are `ViewOff`, `Minimize` and `Maximize` from `@carbon/icons@11.92.0` `svg/16/`, each a `…Template` resource.
+- **testIconsAreTheTableNamesAndBundledTemplates** — the icons are `ViewOff`, `Minimize`, `Maximize` and `Search` from `@carbon/icons@11.92.0` `svg/16/`, each a `…Template` resource.
 - **testStatusIconCell** — a status slot is 20 × 16.
 - **testBadge** — each theme's badge fill, text color and type.
 - **testBadgeSize** — no text gives the 8 × 8 dot; one digit gives 16 × 16; four digits round the width up.
+- **testSearchField** — each theme and size gives the field's background, borders and widths, text, placeholder, icon, type, height 40 and padding 0.
+- **testSearchMatch** — matches are `$highlight` with no foreground or weight change; with `selectedRowUsesHighlight` only the selected row turns SemiBold `$text-primary`.

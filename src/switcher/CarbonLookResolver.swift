@@ -3,7 +3,7 @@ import Foundation
 /// Turns a Carbon theme, switcher style, size and tile state into the values the views draw. The views
 /// apply what this returns and decide nothing themselves. See `CarbonLookResolverSpecs.md`.
 /// Nothing reads the macOS appearance or AltTab's Theme preference: the switcher is always dark.
-/// `$focus` is never produced (gap #29).
+/// `$focus` is never produced for tiles (gap #29); only the search field uses it.
 enum CarbonSize: CaseIterable {
     case small
     case medium
@@ -45,6 +45,30 @@ struct CarbonPanelLook: Equatable {
     let outlineWidth: Double
     let cornerRadius: Double
     let shadow: CarbonShadow
+}
+
+/// Carbon's Search spec, from `components/search/_search.scss`. The type follows the Carbon size (not the
+/// spec's body-compact-01), so the field reads like the rows.
+struct CarbonSearchLook: Equatable {
+    let background: CarbonColor
+    let border: CarbonColor
+    let borderWidth: Double
+    let focusBorder: CarbonColor
+    let focusBorderWidth: Double
+    let text: CarbonColor
+    let placeholder: CarbonColor
+    let icon: CarbonColor
+    let font: CarbonType
+    let height: Double
+    let padding: Double
+}
+
+/// How a matched run of letters is drawn. The title color is never changed, so `nil` leaves it as it is.
+struct CarbonSearchMatchLook: Equatable {
+    let background: CarbonColor?
+    let foreground: CarbonColor?
+    /// `nil` keeps the title's weight.
+    let weight: Int?
 }
 
 enum CarbonLookResolver {
@@ -114,6 +138,27 @@ enum CarbonLookResolver {
             case .medium: return CarbonLook.metrics.bodyCompact01.value
             case .large: return CarbonLook.metrics.bodyCompact02.value
         }
+    }
+
+    /// `md` (40) is Carbon's default Search size and is closest to AltTab's own bar (28 on macOS 13-15, 36 on 26).
+    static func search(_ theme: CarbonTheme, _ size: CarbonSize) -> CarbonSearchLook {
+        let palette = CarbonLook.palette(theme)
+        let metrics = CarbonLook.metrics
+        return CarbonSearchLook(background: palette.field01.value, border: palette.borderStrong01.value,
+                                borderWidth: metrics.searchBorderBottomWidth.value, focusBorder: palette.focus.value,
+                                focusBorderWidth: metrics.searchFocusOutlineWidth.value, text: palette.textPrimary.value,
+                                placeholder: palette.textPlaceholder.value, icon: palette.iconSecondary.value, font: font(size),
+                                height: metrics.heightMd.value, padding: metrics.searchPadding.value)
+    }
+
+    /// `selectedRowUsesHighlight` is for when the selected row is itself filled with `$highlight` (owner decision
+    /// pending at ticket 09): a `$highlight` chip would vanish there, so that row's matches are SemiBold instead.
+    static func searchMatch(_ theme: CarbonTheme, isSelected: Bool, selectedRowUsesHighlight: Bool = false) -> CarbonSearchMatchLook {
+        let palette = CarbonLook.palette(theme)
+        guard isSelected && selectedRowUsesHighlight else {
+            return CarbonSearchMatchLook(background: palette.highlight.value, foreground: nil, weight: nil)
+        }
+        return CarbonSearchMatchLook(background: nil, foreground: palette.textPrimary.value, weight: CarbonLook.metrics.searchBoldWeight.value)
     }
 
     static func panel(_ theme: CarbonTheme) -> CarbonPanelLook {

@@ -70,6 +70,7 @@ struct CarbonPalette {
     let backgroundHover: CarbonToken<CarbonColor>
     let backgroundActive: CarbonToken<CarbonColor>
     let highlight: CarbonToken<CarbonColor>
+    let focus: CarbonToken<CarbonColor>
     let supportError: CarbonToken<CarbonColor>
     let textOnColor: CarbonToken<CarbonColor>
 }
@@ -97,6 +98,9 @@ struct CarbonMetrics {
     let panelCornerRadius: CarbonToken<Double>
     let tileGutter: CarbonToken<Double>
     let panelPadding: CarbonToken<Double>
+    let searchFocusOutlineWidth: CarbonToken<Double>
+    let searchPadding: CarbonToken<Double>
+    let searchBoldWeight: CarbonToken<Int>
 }
 
 /// Each value is the name of a template PDF in Resources, converted from the cited `@carbon/icons` SVG.
@@ -104,6 +108,7 @@ struct CarbonIcons {
     let viewOff: CarbonToken<String>
     let minimize: CarbonToken<String>
     let maximize: CarbonToken<String>
+    let search: CarbonToken<String>
 }
 
 enum CarbonLook {
@@ -139,6 +144,7 @@ enum CarbonLook {
         backgroundHover: color("$background-hover", "$g100", .rgba(141, 141, 141, 0.16)),
         backgroundActive: color("$background-active", "$g100", .rgba(141, 141, 141, 0.4)),
         highlight: color("$highlight", "$g100", .hex(0x001d6c)),
+        focus: color("$focus", "$g100", .hex(0xffffff)),
         supportError: color("$support-error", "$g100", .hex(0xfa4d56)),
         textOnColor: badgeText(.hex(0xffffff))
     )
@@ -161,6 +167,7 @@ enum CarbonLook {
         backgroundHover: color("$background-hover", "$g90", .rgba(141, 141, 141, 0.16)),
         backgroundActive: color("$background-active", "$g90", .rgba(141, 141, 141, 0.4)),
         highlight: color("$highlight", "$g90", .hex(0x002d9c)),
+        focus: color("$focus", "$g90", .hex(0xffffff)),
         supportError: color("$support-error", "$g90", .hex(0xff8389)),
         textOnColor: badgeText(.hex(0xffffff))
     )
@@ -196,13 +203,20 @@ enum CarbonLook {
         // Gap #20: no Carbon spacing token is 1px.
         tileGutter: CarbonToken(token: "tile gutter (deviation)", source: spec + " gap #20", value: 1),
         // Gap #36: Carbon has no padding for a floating panel; rows run edge to edge, as in a Carbon menu.
-        panelPadding: CarbonToken(token: "panel padding (deviation)", source: spec + " gap #36", value: 0)
+        panelPadding: CarbonToken(token: "panel padding (deviation)", source: spec + " gap #36", value: 0),
+        // Carbon draws the search focus as `focus-outline('outline')`, 2px solid `$focus`.
+        searchFocusOutlineWidth: CarbonToken(token: "focus-outline('outline')", source: styles + "utilities/_focus-outline.scss", value: 2),
+        // Gap #36 again: Carbon gives no spacing around a search field inside a panel, so it sits flush like the rows.
+        searchPadding: CarbonToken(token: "search field padding (deviation)", source: spec + " gap #36", value: 0),
+        // The fallback when the selected row is filled with `$highlight`: matches turn SemiBold instead (gap #25).
+        searchBoldWeight: CarbonToken(token: "SemiBold match (gap #25 fallback)", source: spec + " gap #25", value: 600)
     )
 
     static let icons = CarbonIcons(
         viewOff: icon("ViewOff", "view--off.svg", "carbon-view-offTemplate"),
         minimize: icon("Minimize", "minimize.svg", "carbon-minimizeTemplate"),
-        maximize: icon("Maximize", "maximize.svg", "carbon-maximizeTemplate")
+        maximize: icon("Maximize", "maximize.svg", "carbon-maximizeTemplate"),
+        search: icon("Search", "search.svg", "carbon-searchTemplate")
     )
 
     private static func spacing(_ token: String, _ value: Double) -> CarbonToken<Double> {

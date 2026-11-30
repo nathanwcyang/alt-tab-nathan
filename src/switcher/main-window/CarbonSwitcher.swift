@@ -134,7 +134,7 @@ enum CarbonSwitcher {
     private static var tintedIcons = [String: NSImage]()
 
     /// The PDF stays vector: the drawing handler re-renders at each backing scale, so icons are sharp on any display.
-    private static func tinted(_ name: String, _ color: CarbonColor) -> NSImage {
+    static func tinted(_ name: String, _ color: CarbonColor) -> NSImage {
         let key = "\(name) \(color)"
         if let cached = tintedIcons[key] { return cached }
         let template = NSImage(named: name)!
@@ -158,6 +158,33 @@ enum CarbonSwitcher {
 
     /// Tiles are reused across styles, so the badge is rebuilt when the style moves in or out of Carbon.
     static func isStale(_ badge: TileFontIconView) -> Bool { (badge is CarbonBadgeView) != isActive }
+
+    // MARK: - Search
+
+    /// Gap #25: matches use `$highlight`. Ticket 09 sets this to true if the selected row becomes a `$highlight` fill.
+    private static let selectedRowUsesHighlight = false
+
+    static var searchLook: CarbonSearchLook? { isActive ? CarbonLookResolver.search(theme, size) : nil }
+
+    /// The field fills the panel's width like the rows, with no gap above or below it (gap #36). `nil` keeps Upstream's.
+    static var searchPadding: CGFloat? { searchLook.map { CGFloat($0.padding) } }
+
+    static var searchHeight: CGFloat? { searchLook.map { CGFloat($0.height) } }
+
+    static func searchWidth(_ panelWidth: CGFloat) -> CGFloat? { isActive ? panelWidth : nil }
+
+    /// The app-icon halo behind a matched app name.
+    static var searchHighlightColor: NSColor? { isActive ? CarbonLook.palette(theme).highlight.value.nsColor : nil }
+
+    /// Marks one matched run of a title. Returns false outside Carbon, for Upstream to mark it. The title color stays.
+    static func markSearchMatch(_ attributed: NSMutableAttributedString, _ range: NSRange, _ tile: TileView) -> Bool {
+        guard isActive else { return false }
+        let match = CarbonLookResolver.searchMatch(theme, isSelected: state(tile) == .selected, selectedRowUsesHighlight: selectedRowUsesHighlight)
+        match.background.map { attributed.addAttribute(TileTitleView.searchHighlightBackgroundKey, value: $0.nsColor, range: range) }
+        match.foreground.map { attributed.addAttribute(.foregroundColor, value: $0.nsColor, range: range) }
+        match.weight.map { attributed.addAttribute(.font, value: font(size: Appearance.fontHeight, cssWeight: $0), range: range) }
+        return true
+    }
 
     private static func tileLook(_ state: CarbonTileState) -> CarbonTileLook {
         CarbonLookResolver.tile(theme, .titles, size, state)

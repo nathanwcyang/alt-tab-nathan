@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E1B100000000000000000006 /* IBMPlexSans-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = E1B100000000000000000005 /* IBMPlexSans-LICENSE.txt */; };
+		E1B100000000000000000004 /* IBMPlexSans-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = E1B100000000000000000003 /* IBMPlexSans-SemiBold.otf */; };
+		E1B100000000000000000002 /* IBMPlexSans-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = E1B100000000000000000001 /* IBMPlexSans-Regular.otf */; };
 		A11420261114000000000005 /* StatusItemLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11420261114000000000001 /* StatusItemLifecycleTests.swift */; };
 		A11420261114000000000004 /* StatusItemLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11420261114000000000000 /* StatusItemLifecycle.swift */; };
 		A11420261114000000000003 /* StatusItemLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11420261114000000000000 /* StatusItemLifecycle.swift */; };
@@ -516,6 +519,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		E1B100000000000000000005 /* IBMPlexSans-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "IBMPlexSans-LICENSE.txt"; sourceTree = "<group>"; };
+		E1B100000000000000000003 /* IBMPlexSans-SemiBold.otf */ = {isa = PBXFileReference; lastKnownFileType = file.otf; path = "IBMPlexSans-SemiBold.otf"; sourceTree = "<group>"; };
+		E1B100000000000000000001 /* IBMPlexSans-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file.otf; path = "IBMPlexSans-Regular.otf"; sourceTree = "<group>"; };
 		A11420261114000000000002 /* StatusItemLifecycleSpecs.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = StatusItemLifecycleSpecs.md; sourceTree = "<group>"; };
 		A11420261114000000000001 /* StatusItemLifecycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemLifecycleTests.swift; sourceTree = "<group>"; };
 		A11420261114000000000000 /* StatusItemLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemLifecycle.swift; sourceTree = "<group>"; };
@@ -1838,6 +1844,9 @@
 				D04BAC2B70BC798C57B0B492 /* l10n */,
 				D04BA7568B7165A7726306A7 /* icons */,
 				D04BA60A6D08C041F5BF8CC9 /* SF-Pro-Text-Regular.otf */,
+				E1B100000000000000000005 /* IBMPlexSans-LICENSE.txt */,
+				E1B100000000000000000003 /* IBMPlexSans-SemiBold.otf */,
+				E1B100000000000000000001 /* IBMPlexSans-Regular.otf */,
 			);
 			path = resources;
 			sourceTree = "<group>";
@@ -2139,6 +2148,9 @@
 				D04BA0DD6819010987B578D1 /* Localizable.strings in Resources */,
 				D04BA69012A483201B375D46 /* acknowledgments.md in Resources */,
 				D04BA9D63A88AF2C20A1E656 /* SF-Pro-Text-Regular.otf in Resources */,
+				E1B100000000000000000006 /* IBMPlexSans-LICENSE.txt in Resources */,
+				E1B100000000000000000004 /* IBMPlexSans-SemiBold.otf in Resources */,
+				E1B100000000000000000002 /* IBMPlexSans-Regular.otf in Resources */,
 				D04BACA938C98E0A83C9ED6F /* InfoPlist.strings in Resources */,
 				D04BA9B7A964C5FABFEB9DA2 /* Localizable.strings in Resources */,
 				D04BA6CC689662DECB2BE55E /* InfoPlist.strings in Resources */,

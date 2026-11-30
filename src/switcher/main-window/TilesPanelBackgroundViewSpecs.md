@@ -35,8 +35,10 @@ follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
   appears anywhere.
 - **Selected border inside** — with the selection beside other tiles, the 1px gutters stay visible on both
   sides of the selected border; the border never touches or doubles up with a neighbour.
-- **Type** — titles use the system font at 12, 14 and 16pt for Small, Medium and Large, regular weight,
+- **Type** — titles use IBM Plex Sans (look at the "a" and "g" against the system font) at 12, 14 and 16pt for Small, Medium and Large, regular weight,
   vertically centred in the tile. Long titles still truncate where set in Settings.
+- **Script fallback** — with windows titled in Chinese, Japanese, Korean and Arabic, the titles show readable text in
+  macOS's fallback font, never empty boxes, and the row height does not change.
 - **No shadow under icons** — app icons and the Dock badge have no shadow.
 - **Always dark** — set AltTab's Theme preference to Light, then set macOS to light mode: the panel, its
   scrollers and the search field all stay dark.

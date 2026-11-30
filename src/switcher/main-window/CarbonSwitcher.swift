@@ -21,7 +21,7 @@ enum CarbonSwitcher {
     static func applyToAppearance() {
         guard isActive else { return }
         Appearance.fontHeight = CGFloat(type.size)
-        Appearance.font = NSFont.systemFont(ofSize: Appearance.fontHeight, weight: weight(type.weight))
+        Appearance.font = font(size: Appearance.fontHeight, cssWeight: type.weight)
         Appearance.edgeInsetsSize = CGFloat(tileLook(.resting).padding)
         // Rows start just inside the panel outline, so the outline never covers the selected row's border (gap #36).
         Appearance.windowPadding = CGFloat(CarbonLook.metrics.panelPadding.value + CarbonLook.metrics.panelOutlineWidth.value)
@@ -69,10 +69,12 @@ enum CarbonSwitcher {
         return CarbonLookResolver.state(isSelected: index == (session?.selectedIndex ?? 0), isHovered: index == session?.hoveredIndex)
     }
 
-    /// shortcut: maps only weight 400, the one every Carbon type token here uses; add a case when that changes.
-    private static func weight(_ cssWeight: Int) -> NSFont.Weight {
-        assert(cssWeight == 400, "no NSFont weight mapped for CSS weight \(cssWeight)")
-        return .regular
+    /// IBM Plex Sans is bundled in Resources and registered through Info.plist's ATSApplicationFontsPath.
+    /// Scripts it lacks (CJK, Arabic) use macOS's automatic glyph fallback. If it fails to load, the system font is used.
+    static func font(size: CGFloat, cssWeight: Int) -> NSFont {
+        let semiBold = cssWeight >= 600
+        return NSFont(name: semiBold ? "IBMPlexSans-SmBld" : "IBMPlexSans", size: size)
+            ?? NSFont.systemFont(ofSize: size, weight: semiBold ? .semibold : .regular)
     }
 }
 

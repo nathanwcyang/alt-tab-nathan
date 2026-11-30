@@ -8,8 +8,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] Switcher titles render in IBM Plex Sans at all three sizes
-- [ ] The license file ships alongside the font
+- [x] Switcher titles render in IBM Plex Sans at all three sizes
+- [x] The license file ships alongside the font
 - [ ] A window with a CJK or Arabic title shows readable fallback text, not empty boxes
-- [ ] Line heights and letter spacing match the token table
-- [ ] Builds, and tests pass. One commit.
+- [x] Line heights and letter spacing match the token table
+- [x] Builds, and tests pass. One commit.

@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] In Titles, the search field's width equals the panel's width (`thumbnailsWidth + windowPadding * 2`), its x origin is 0, and its top edge is the panel's top edge
-- [ ] Thumbnails and App Icons place the search field exactly as Upstream does
-- [ ] The change is a small hook in Upstream's file, with the Carbon logic in the Carbon glue
-- [ ] Builds, and tests pass. One commit.
+- [x] In Titles, the search field's width equals the panel's width (`thumbnailsWidth + windowPadding * 2`), its x origin is 0, and its top edge is the panel's top edge
+- [x] Thumbnails and App Icons place the search field exactly as Upstream does
+- [x] The change is a small hook in Upstream's file, with the Carbon logic in the Carbon glue
+- [x] Builds, and tests pass. One commit.

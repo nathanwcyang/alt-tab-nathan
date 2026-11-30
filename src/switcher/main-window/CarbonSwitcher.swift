@@ -162,7 +162,10 @@ enum CarbonSwitcher {
 
     static var searchHeight: CGFloat? { searchLook.map { CGFloat($0.height) } }
 
-    static func searchWidth(_ panelWidth: CGFloat) -> CGFloat? { isActive ? panelWidth : nil }
+    /// Exactly the panel: full width, flush with its top edge, whatever the negative `windowPadding` is (gaps #36, #43).
+    static func searchFrame(_ panelWidth: CGFloat, _ panelHeight: CGFloat, _ height: CGFloat) -> NSRect? {
+        isActive ? NSRect(x: 0, y: panelHeight - height, width: panelWidth, height: height) : nil
+    }
 
     /// The app-icon halo behind a matched app name.
     static var searchHighlightColor: NSColor? { isActive ? CarbonLook.palette(theme).highlight.value.nsColor : nil }

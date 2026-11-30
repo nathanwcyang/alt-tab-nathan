@@ -605,10 +605,13 @@ class TilesView {
             if searchField.superview !== host {
                 host.addSubview(searchField)
             }
-            let searchWidth = CarbonSwitcher.searchWidth(TilesView.thumbnailsWidth) ?? minSearchWidth
-            searchField.frame.size = NSSize(width: searchWidth, height: searchBarHeight)
-            let searchX = originX + (TilesView.thumbnailsWidth - searchWidth) * 0.5
-            searchField.frame.origin = CGPoint(x: searchX, y: frameHeight - Appearance.windowPadding - searchBarHeight)
+            if let carbonFrame = CarbonSwitcher.searchFrame(frameWidth, frameHeight, searchBarHeight) {
+                searchField.frame = carbonFrame
+            } else {
+                searchField.frame.size = NSSize(width: minSearchWidth, height: searchBarHeight)
+                let searchX = originX + (TilesView.thumbnailsWidth - minSearchWidth) * 0.5
+                searchField.frame.origin = CGPoint(x: searchX, y: frameHeight - Appearance.windowPadding - searchBarHeight)
+            }
             searchField.layoutSubtreeIfNeeded()
         } else if searchField.superview != nil {
             searchField.removeFromSuperview()

@@ -53,7 +53,7 @@ follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
   4pt of padding each side, on the icon's top-right corner as before. One digit is a near-circle; four digits
   stay a pill. A badge longer than four characters is an 8pt dot.
 - **Search field** — press the search shortcut in Titles. The field runs edge to edge just inside the outline,
-  flush with the top and sides, 40pt tall, with no gap between it and the first row. It is `#262626` (Gray 90:
+  flush with the top and sides (exactly the panel's width, no 1px overhang past the left, right or top), 40pt tall, with no gap between it and the first row. It is `#262626` (Gray 90:
   `#393939`) with a 1px `#6f6f6f` (Gray 90: `#8d8d8d`) line along its bottom edge only, no rounded pill and no
   system bezel. The Carbon `Search` magnifier sits at the left in `#c6c6c6`, the placeholder "Search" is
   `#f4f4f4` at 40% in SF Pro at the row's size, and typed text is `#f4f4f4`, vertically centred. While the

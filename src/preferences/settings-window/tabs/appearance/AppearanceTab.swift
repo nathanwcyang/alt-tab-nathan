@@ -477,6 +477,9 @@ class AppearanceTab: NSObject {
                 ControlsTab.syncOverrideControlsToGlobal()
                 refreshAllOverrideInfoLabels()
             }), makeOverrideIcon("appearanceThemeOverride")])
+        // TEMPORARY (remove in ticket 12): compares the Carbon themes of the Titles style.
+        table.addRow(leftText: "Carbon theme",
+            rightViews: [LabelAndControl.makeSegmentedControl("carbonTheme", CarbonThemePreference.allCases, segmentWidth: 105)])
         addAfterKeysReleasedRow(table)
         addPreviewSelectedWindowRow(table)
         table.addRow(rightViews: customizeStyleButton)

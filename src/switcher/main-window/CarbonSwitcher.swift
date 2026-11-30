@@ -3,9 +3,20 @@ import Cocoa
 /// AppKit glue that applies `CarbonLookResolver` to the switcher. Upstream's files only call in here, so an
 /// Upstream Sync conflicts in a few lines. Only the Titles style is Carbon so far: for every other style these
 /// calls change nothing and the switcher draws as Upstream. See `TilesPanelBackgroundViewSpecs.md`.
+/// TEMPORARY (remove in ticket 12): the stored "Carbon theme" choice behind the Appearance tab's comparison picker.
+/// Plain English labels on purpose: the picker is deleted soon, so it isn't worth translating.
+enum CarbonThemePreference: CaseIterable, MacroPreference {
+    case gray100
+    case gray90
+
+    var theme: CarbonTheme { self == .gray100 ? .gray100 : .gray90 }
+
+    var localizedString: LocalizedString { self == .gray100 ? "Gray 100" : "Gray 90" }
+}
+
 enum CarbonSwitcher {
-    /// The one place the Carbon theme is chosen.
-    static let theme = CarbonTheme.gray100
+    /// The one place the Carbon theme is chosen. Computed, so a flip in Settings shows the next time the switcher opens.
+    static var theme: CarbonTheme { CachedUserDefaults.macroPref("carbonTheme", CarbonThemePreference.allCases).theme }
 
     static var isActive: Bool { Preferences.effectiveAppearanceStyle(SwitcherSession.activeShortcutIndex) == .titles }
 

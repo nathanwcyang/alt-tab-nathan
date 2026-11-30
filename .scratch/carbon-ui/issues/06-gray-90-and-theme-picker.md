@@ -8,9 +8,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] Gray 90 values match the token table, with their citations
-- [ ] Resolver tests cover Gray 90 for every case Gray 100 covers
+- [x] Gray 90 values match the token table, with their citations
+- [x] Resolver tests cover Gray 90 for every case Gray 100 covers
 - [ ] The picker flips the theme live, and the choice persists across relaunch
 - [ ] Any Gray 90 layers that share a color are reported to the owner before this ticket is closed
-- [ ] The picker is clearly marked temporary in code (to be removed in ticket 12)
-- [ ] Builds, and tests pass. One commit.
+- [x] The picker is clearly marked temporary in code (to be removed in ticket 12)
+- [x] Builds, and tests pass. One commit.

@@ -50,6 +50,16 @@ follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
   Carbon every time and Thumbnails is Upstream's every time (glass, accent highlight, rounded tiles, icon
   shadows), with nothing left over from the other style.
 
+### Carbon theme picker (temporary, removed in ticket 12)
+
+- **Flip without restart** — in Settings > Appearance, the "Carbon theme" row sits under Theme. Summon Titles, dismiss,
+  pick Gray 90, summon again: panel `#262626` with a `#525252` outline, tiles `#393939`, hover `#474747`,
+  selection `#525252` with a `#f4f4f4` border. Pick Gray 100 and summon again: back to the Gray 100 colors above.
+  No restart in between.
+- **Persists across relaunch** — pick Gray 90, quit and relaunch AltTab: the picker still reads Gray 90 and Titles
+  opens in Gray 90.
+- **Only Titles** — with Thumbnails or App Icons, the picker changes nothing.
+
 ### Thumbnails and App Icons (Upstream)
 
 - **Glass corners clip to the glass shape** — the backing layer clips to the same continuous corner

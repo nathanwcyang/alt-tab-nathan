@@ -34,8 +34,10 @@ enum CarbonSwitcher {
         Appearance.fontHeight = CGFloat(type.size)
         Appearance.font = font(size: Appearance.fontHeight, cssWeight: type.weight)
         Appearance.edgeInsetsSize = CGFloat(tileLook(.resting).padding)
-        // Rows start just inside the panel outline, so the outline never covers the selected row's border (gap #36).
-        Appearance.windowPadding = CGFloat(CarbonLook.metrics.panelPadding.value + CarbonLook.metrics.panelOutlineWidth.value)
+        // Rows run to the panel edge (gaps #36, #43). The tile grid also puts its gutter on the outer edges, so the
+        // padding is pulled in by one gutter: the 1px gaps then show only between rows.
+        let metrics = CarbonLook.metrics
+        Appearance.windowPadding = CGFloat(metrics.panelPadding.value + metrics.panelOutlineWidth.value - metrics.tileGutter.value)
         Appearance.imagesShadowColor = nil
         Appearance.enablePanelShadow = false
     }
@@ -198,12 +200,13 @@ enum CarbonSwitcher {
     }
 
     /// Gap #40: the system font (SF Pro, which picks Text or Display by size) instead of Carbon's IBM Plex Sans, at
-    /// Carbon's sizes and line heights. Carbon's letter spacing was tuned for Plex, so `kern` is 0 (SF tracks itself).
+    /// Carbon's sizes and line heights.
     static func font(size: CGFloat, cssWeight: Int) -> NSFont {
         NSFont.systemFont(ofSize: size, weight: cssWeight >= 600 ? .semibold : .regular)
     }
 
-    static let kern = 0.0
+    /// Gap #44: SF Pro reads cramped at these sizes, so every size gets Carbon's `$label-01` letter spacing (0.32px).
+    static var kern: Double { CarbonLook.metrics.label01.value.letterSpacing }
 
     /// Gap #41: the icon block keeps the tile's 16px (`$spacing-05`) around the icon, then 16px more to the title,
     /// as Carbon's Contained List spaces a row's icon. `nil` keeps Upstream's 2pt.

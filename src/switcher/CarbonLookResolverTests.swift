@@ -5,14 +5,14 @@ final class CarbonLookResolverTests: XCTestCase {
     private let tableHex: [CarbonTheme: [String: Int]] = [
         .gray100: [
             "$background": 0x161616, "$layer-01": 0x262626, "$layer-hover-01": 0x333333, "$layer-selected-01": 0x393939,
-            "$layer-selected-inverse": 0xf4f4f4, "$gray-60": 0x6f6f6f, "$border-subtle-00": 0x393939, "$border-subtle-01": 0x525252,
+            "$layer-selected-inverse": 0xf4f4f4, "$link-primary": 0x78a9ff, "$gray-60": 0x6f6f6f, "$border-subtle-00": 0x393939, "$border-subtle-01": 0x525252,
             "$border-strong-01": 0x6f6f6f, "$text-primary": 0xf4f4f4, "$text-secondary": 0xc6c6c6,
             "$icon-primary": 0xf4f4f4, "$icon-secondary": 0xc6c6c6, "$field-01": 0x262626,
             "$highlight": 0x001d6c, "$focus": 0xffffff, "$support-error": 0xfa4d56, "$text-on-color": 0xffffff,
         ],
         .gray90: [
             "$background": 0x262626, "$layer-01": 0x393939, "$layer-hover-01": 0x474747, "$layer-selected-01": 0x525252,
-            "$layer-selected-inverse": 0xf4f4f4, "$gray-60": 0x6f6f6f, "$border-subtle-00": 0x525252, "$border-subtle-01": 0x6f6f6f,
+            "$layer-selected-inverse": 0xf4f4f4, "$link-primary": 0x78a9ff, "$gray-60": 0x6f6f6f, "$border-subtle-00": 0x525252, "$border-subtle-01": 0x6f6f6f,
             "$border-strong-01": 0x8d8d8d, "$text-primary": 0xf4f4f4, "$text-secondary": 0xc6c6c6,
             "$icon-primary": 0xf4f4f4, "$icon-secondary": 0xc6c6c6, "$field-01": 0x393939,
             "$highlight": 0x002d9c, "$focus": 0xffffff, "$support-error": 0xff8389, "$text-on-color": 0xffffff,
@@ -75,7 +75,7 @@ final class CarbonLookResolverTests: XCTestCase {
                         let label = "\(theme) \(style) \(size) \(state)"
                         let selected = state == .selected
                         XCTAssertEqual(look.background, .hex(expectedBackground[theme]![state]!), label)
-                        XCTAssertEqual(look.border, selected ? .hex(0xf4f4f4) : nil, label)
+                        XCTAssertEqual(look.border, selected ? .hex(0x78a9ff) : nil, label)
                         XCTAssertEqual(look.borderWidth, selected ? 1 : 0, label)
                         XCTAssertEqual(look.title, .hex(selected ? 0xf4f4f4 : 0xc6c6c6), label)
                         XCTAssertEqual(look.icon, .hex(selected ? 0xf4f4f4 : 0xc6c6c6), label)
@@ -120,7 +120,7 @@ final class CarbonLookResolverTests: XCTestCase {
             let panel = CarbonLookResolver.panel(theme)
             XCTAssertEqual(panel.background, .hex(background), "\(theme)")
             XCTAssertEqual(panel.outline, .hex(outline), "\(theme)")
-            XCTAssertEqual(panel.outlineWidth, 1, "\(theme)")
+            XCTAssertEqual(panel.outlineWidth, 0, "\(theme)")
             XCTAssertEqual(panel.cornerRadius, 0, "\(theme)")
             XCTAssertEqual(panel.shadow, CarbonShadow(x: 0, y: 2, blur: 6, spread: 0, color: .rgba(0, 0, 0, 0.2)), "\(theme)")
         }

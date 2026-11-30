@@ -87,7 +87,7 @@ enum CarbonLookResolver {
             return CarbonTileLook(background: background.value, border: nil, borderWidth: 0, title: palette.textSecondary.value,
                                   icon: palette.iconSecondary.value, font: font(size), padding: padding)
         }
-        return CarbonTileLook(background: palette.layerSelected01.value, border: palette.layerSelectedInverse.value,
+        return CarbonTileLook(background: palette.layerSelected01.value, border: palette.linkPrimary.value,
                               borderWidth: CarbonLook.metrics.selectedTileBorderWidth.value, title: palette.textPrimary.value,
                               icon: palette.iconPrimary.value, font: font(size), padding: padding)
     }

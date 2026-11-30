@@ -58,6 +58,7 @@ struct CarbonPalette {
     let layerHover01: CarbonToken<CarbonColor>
     let layerSelected01: CarbonToken<CarbonColor>
     let layerSelectedInverse: CarbonToken<CarbonColor>
+    let linkPrimary: CarbonToken<CarbonColor>
     let iconBlock: CarbonToken<CarbonColor>
     let borderSubtle00: CarbonToken<CarbonColor>
     let borderSubtle01: CarbonToken<CarbonColor>
@@ -133,6 +134,8 @@ enum CarbonLook {
         layerHover01: color("$layer-hover-01", "$g100", .hex(0x333333)),
         layerSelected01: color("$layer-selected-01", "$g100", .hex(0x393939)),
         layerSelectedInverse: color("$layer-selected-inverse", "$g100", .hex(0xf4f4f4)),
+        // Gap #45: the selected row's border, Carbon Blue 40.
+        linkPrimary: color("$link-primary", "$g100", .hex(0x78a9ff)),
         // Gap #42: the block behind each app icon, Carbon palette Gray 60 in both themes.
         iconBlock: CarbonToken(token: "$gray-60", source: "@carbon/colors@11.62.0 gray60", value: .hex(0x6f6f6f)),
         borderSubtle00: color("$border-subtle-00", "$g100", .hex(0x393939)),
@@ -158,6 +161,8 @@ enum CarbonLook {
         layerHover01: color("$layer-hover-01", "$g90", .hex(0x474747)),
         layerSelected01: color("$layer-selected-01", "$g90", .hex(0x525252)),
         layerSelectedInverse: color("$layer-selected-inverse", "$g90", .hex(0xf4f4f4)),
+        // Gap #45: the selected row's border, Carbon Blue 40.
+        linkPrimary: color("$link-primary", "$g90", .hex(0x78a9ff)),
         // Gap #42: the block behind each app icon, Carbon palette Gray 60 in both themes.
         iconBlock: CarbonToken(token: "$gray-60", source: "@carbon/colors@11.62.0 gray60", value: .hex(0x6f6f6f)),
         borderSubtle00: color("$border-subtle-00", "$g90", .hex(0x525252)),
@@ -202,7 +207,7 @@ enum CarbonLook {
         selectedTileBorderWidth: CarbonToken(token: ".cds--tile--is-selected border", source: styles + "components/tile/_tile.scss", value: 1),
         searchBorderBottomWidth: CarbonToken(token: ".cds--search border-bottom", source: styles + "components/search/_search.scss", value: 1),
         // Gap #18: Carbon has no panel outline; 1px `$border-subtle-00` is the owner's choice.
-        panelOutlineWidth: CarbonToken(token: "panel outline (deviation)", source: spec + " gap #18", value: 1),
+        panelOutlineWidth: CarbonToken(token: "panel outline (deviation)", source: spec + " gap #43", value: 0),
         // Gap #16
         panelCornerRadius: CarbonToken(token: "panel corners (deviation)", source: spec + " gap #16", value: 0),
         // Gap #20: no Carbon spacing token is 1px.

@@ -14,7 +14,7 @@ it to the Titles style; the other styles don't read it yet.
 ## Behavior & edge cases
 
 - **Tile background:** resting `$layer-01`, hovered `$layer-hover-01`, selected `$layer-selected-01` (gap #28).
-- **Tile border:** only a selected tile has one: 1px `$layer-selected-inverse`, drawn inside the tile so it
+- **Tile border:** only a selected tile has one: 1px `$link-primary` (Carbon Blue 40, gap #45), drawn inside the tile so it
   never touches a neighbour. Resting and hovered tiles return no border and width 0.
 - **Selection wins:** `state(isSelected:isHovered:)` returns `.selected` whenever the tile is selected, so a
   tile is never drawn both hovered and selected (gap #29).
@@ -46,7 +46,7 @@ it to the Titles style; the other styles don't read it yet.
 - **Line height in points:** size × Carbon's multiple, rounded to a whole point (16, 18, 22). Rounding, not
   rounding up: 14 × 1.28572 is 18.00008.
 - **Always dark:** neither the macOS appearance nor AltTab's Theme preference is an input.
-- **Panel:** `$background`, a 1px `$border-subtle-00` outline (gap #18), square corners (gap #16), and
+- **Panel:** `$background`, no outline (gap #43 reverses gap #18), square corners (gap #16), and
   Carbon's menu shadow `0 2px 6px 0 rgba(0,0,0,.2)` (gap #17).
 - **Colors** are sRGB components (0...1) with alpha, because Carbon's hex values are sRGB.
 

@@ -16,3 +16,4 @@
   - A: keep the Selectable Tile look, `$layer-selected-01` fill + `$layer-selected-inverse` border
   - B: `$highlight` fill + `$border-interactive` (#4589ff) border. Search matches would then need bold instead of `$highlight`.
   - C: `$layer-selected-01` fill + `$border-interactive` border
+  - **Decided early (gap #45): C with Blue 40 `$link-primary`.**

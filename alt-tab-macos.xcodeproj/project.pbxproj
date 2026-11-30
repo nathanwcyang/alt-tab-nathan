@@ -103,6 +103,11 @@
 		5E5EA12E0000000000000002 /* KeyRepeatTimerTestable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5EA12E0000000000000001 /* KeyRepeatTimerTestable.swift */; };
 		5E5EA12E0000000000000003 /* KeyRepeatTimerTestable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5EA12E0000000000000001 /* KeyRepeatTimerTestable.swift */; };
 		5E5EA12E0000000000000102 /* KeyRepeatTimerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5EA12E0000000000000101 /* KeyRepeatTimerTests.swift */; };
+		CA4B00000000000000000002 /* CarbonLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4B00000000000000000001 /* CarbonLook.swift */; };
+		CA4B00000000000000000003 /* CarbonLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4B00000000000000000001 /* CarbonLook.swift */; };
+		CA4B00000000000000000012 /* CarbonLookResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4B00000000000000000011 /* CarbonLookResolver.swift */; };
+		CA4B00000000000000000013 /* CarbonLookResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4B00000000000000000011 /* CarbonLookResolver.swift */; };
+		CA4B00000000000000000022 /* CarbonLookResolverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4B00000000000000000021 /* CarbonLookResolverTests.swift */; };
 		5F117E40000000000000F002 /* WindowFilterResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F117E40000000000000F001 /* WindowFilterResolver.swift */; };
 		5F117E40000000000000E002 /* TabReadPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F117E40000000000000E001 /* TabReadPolicy.swift */; };
 		5F117E40000000000000E003 /* TabReadPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F117E40000000000000E001 /* TabReadPolicy.swift */; };
@@ -583,6 +588,9 @@
 		5F5849B100000000000000C1 /* WindowEventReducerMinimizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowEventReducerMinimizeTests.swift; sourceTree = "<group>"; };
 		5E5EA12E0000000000000001 /* KeyRepeatTimerTestable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyRepeatTimerTestable.swift; sourceTree = "<group>"; };
 		5E5EA12E0000000000000101 /* KeyRepeatTimerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyRepeatTimerTests.swift; sourceTree = "<group>"; };
+		CA4B00000000000000000001 /* CarbonLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonLook.swift; sourceTree = "<group>"; };
+		CA4B00000000000000000011 /* CarbonLookResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonLookResolver.swift; sourceTree = "<group>"; };
+		CA4B00000000000000000021 /* CarbonLookResolverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonLookResolverTests.swift; sourceTree = "<group>"; };
 		5F117E40000000000000F001 /* WindowFilterResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowFilterResolver.swift; sourceTree = "<group>"; };
 		5F117E40000000000000E001 /* TabReadPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabReadPolicy.swift; sourceTree = "<group>"; };
 		5F117E40000000000000E101 /* TabReadPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabReadPolicyTests.swift; sourceTree = "<group>"; };
@@ -1414,6 +1422,9 @@
 				BF0C8D606B53D315F2D9927B /* KeyRepeatTimer.swift */,
 				5E5EA12E0000000000000001 /* KeyRepeatTimerTestable.swift */,
 				5E5EA12E0000000000000101 /* KeyRepeatTimerTests.swift */,
+				CA4B00000000000000000001 /* CarbonLook.swift */,
+				CA4B00000000000000000011 /* CarbonLookResolver.swift */,
+				CA4B00000000000000000021 /* CarbonLookResolverTests.swift */,
 				6853124817C5591C2802121F /* search-discovery */,
 				D04BA62E30174C336E4080FA /* main-window */,
 				F00DCAFE0000000000000002 /* Search.swift */,
@@ -2276,6 +2287,9 @@
 				614700000000000000000002 /* WindowEventReducerDiscoveryTests.swift in Sources */,
 				5E5EA12E0000000000000003 /* KeyRepeatTimerTestable.swift in Sources */,
 				5E5EA12E0000000000000102 /* KeyRepeatTimerTests.swift in Sources */,
+				CA4B00000000000000000003 /* CarbonLook.swift in Sources */,
+				CA4B00000000000000000013 /* CarbonLookResolver.swift in Sources */,
+				CA4B00000000000000000022 /* CarbonLookResolverTests.swift in Sources */,
 				5F117E40000000000000F003 /* WindowFilterResolver.swift in Sources */,
 				5F117E40000000000000F102 /* WindowFilterResolverTests.swift in Sources */,
 				5F117E40000000000000E003 /* TabReadPolicy.swift in Sources */,
@@ -2419,6 +2433,8 @@
 				5E5EA12D0000000000000002 /* ShortcutModifierResolver.swift in Sources */,
 				5F5849A900000000000000A2 /* BruteForceWindowMatch.swift in Sources */,
 				5E5EA12E0000000000000002 /* KeyRepeatTimerTestable.swift in Sources */,
+				CA4B00000000000000000002 /* CarbonLook.swift in Sources */,
+				CA4B00000000000000000012 /* CarbonLookResolver.swift in Sources */,
 				5F117E40000000000000F002 /* WindowFilterResolver.swift in Sources */,
 				5F117E40000000000000E002 /* TabReadPolicy.swift in Sources */,
 				5A220000000000000000A002 /* WindowAdmissionResolver.swift in Sources */,

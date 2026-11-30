@@ -8,10 +8,10 @@
 
 **Status:** ready-for-agent
 
-- [ ] Gray 100 values in the module match the token table exactly. Gray 90 values may be left empty or listed, depending on what ticket 02 confirmed.
-- [ ] Resolver follows the spec: panel `$background`, resting `$layer-01`, hovered `$layer-hover-01`, selected `$layer-selected-01` plus a `$layer-selected-inverse` border drawn inside, `$focus` unused, titles `$text-secondary`/`$text-primary`, sizes 12/14/16, padding 16px
-- [ ] A tile that is both hovered and selected resolves as selected
-- [ ] Unit tests cover style × size × state, the selection rule, the type mapping, and that no two layers share a color
-- [ ] A unit test fails if any value in the module is missing its token name or source link
-- [ ] Follows the repo's specs/tests/implementation pattern, with a Specs.md for the resolver
-- [ ] Tests pass. One commit.
+- [x] Gray 100 values in the module match the token table exactly. Gray 90 values may be left empty or listed, depending on what ticket 02 confirmed.
+- [x] Resolver follows the spec: panel `$background`, resting `$layer-01`, hovered `$layer-hover-01`, selected `$layer-selected-01` plus a `$layer-selected-inverse` border drawn inside, `$focus` unused, titles `$text-secondary`/`$text-primary`, sizes 12/14/16, padding 16px
+- [x] A tile that is both hovered and selected resolves as selected
+- [x] Unit tests cover style × size × state, the selection rule, the type mapping, and that no two layers share a color
+- [x] A unit test fails if any value in the module is missing its token name or source link
+- [x] Follows the repo's specs/tests/implementation pattern, with a Specs.md for the resolver
+- [x] Tests pass. One commit.

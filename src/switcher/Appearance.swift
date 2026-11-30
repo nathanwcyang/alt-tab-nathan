@@ -20,7 +20,7 @@ class Appearance {
     static let maxHeightOnScreen = CGFloat(0.8)
     static var interCellPadding: CGFloat { CarbonSwitcher.tileGutter ?? 1 }
     static let intraCellPadding = CGFloat(5)
-    static let appIconLabelSpacing = CGFloat(2)
+    static var appIconLabelSpacing: CGFloat { CarbonSwitcher.iconLabelGap ?? 2 }
 
     // theme
     static var fontColor = NSColor.red

@@ -47,6 +47,7 @@ enum CarbonSwitcher {
         // CALayer draws its border inside its bounds, so the selected border never reaches a neighbour (gap #28).
         tile.layer!.borderColor = look?.border?.cgColor
         tile.layer!.borderWidth = CGFloat(look?.borderWidth ?? 0)
+        paintIconBlock(tile, look != nil)
         if (tile.appIcon.shadowOpacity == 0) != (Appearance.imagesShadowColor == nil) { tile.applyShadows() }
     }
 
@@ -64,7 +65,7 @@ enum CarbonSwitcher {
         paragraphStyle.maximumLineHeight = lineHeight
         var result = attributes
         result[.foregroundColor] = look.title.nsColor
-        result[.kern] = look.font.letterSpacing
+        result[.kern] = kern
         result[.baselineOffset] = baselineOffset(Appearance.font, lineHeight)
         return result
     }
@@ -83,7 +84,7 @@ enum CarbonSwitcher {
         paragraphStyle.alignment = .center
         paragraphStyle.minimumLineHeight = lineHeight
         paragraphStyle.maximumLineHeight = lineHeight
-        return [.font: font, .foregroundColor: color.nsColor, .kern: type.letterSpacing, .paragraphStyle: paragraphStyle,
+        return [.font: font, .foregroundColor: color.nsColor, .kern: kern, .paragraphStyle: paragraphStyle,
                 .baselineOffset: baselineOffset(font, lineHeight)]
     }
 
@@ -196,12 +197,37 @@ enum CarbonSwitcher {
         return CarbonLookResolver.state(isSelected: index == (session?.selectedIndex ?? 0), isHovered: index == session?.hoveredIndex)
     }
 
-    /// IBM Plex Sans is bundled in Resources and registered through Info.plist's ATSApplicationFontsPath.
-    /// Scripts it lacks (CJK, Arabic) use macOS's automatic glyph fallback. If it fails to load, the system font is used.
+    /// Gap #40: the system font (SF Pro, which picks Text or Display by size) instead of Carbon's IBM Plex Sans, at
+    /// Carbon's sizes and line heights. Carbon's letter spacing was tuned for Plex, so `kern` is 0 (SF tracks itself).
     static func font(size: CGFloat, cssWeight: Int) -> NSFont {
-        let semiBold = cssWeight >= 600
-        return NSFont(name: semiBold ? "IBMPlexSans-SmBld" : "IBMPlexSans", size: size)
-            ?? NSFont.systemFont(ofSize: size, weight: semiBold ? .semibold : .regular)
+        NSFont.systemFont(ofSize: size, weight: cssWeight >= 600 ? .semibold : .regular)
+    }
+
+    static let kern = 0.0
+
+    /// Gap #41: the icon block keeps the tile's 16px (`$spacing-05`) around the icon, then 16px more to the title,
+    /// as Carbon's Contained List spaces a row's icon. `nil` keeps Upstream's 2pt.
+    static var iconLabelGap: CGFloat? { isActive ? CGFloat(CarbonLook.metrics.spacing05.value * 2) : nil }
+
+    // MARK: - Icon block (gap #42)
+
+    private static let iconBlockName = "carbonIconBlock"
+
+    /// Gap #42: a solid column behind the app icon, flush with the tile's leading edge and the full height of the
+    /// row, with the tile's padding on each side of the icon. CALayer composites its border above sublayers, so the
+    /// selected border still runs over the block.
+    private static func paintIconBlock(_ tile: TileView, _ isCarbon: Bool) {
+        let existing = tile.layer!.sublayers?.first { $0.name == iconBlockName }
+        guard isCarbon else { existing?.removeFromSuperlayer(); return }
+        let block = existing ?? { let layer = CALayer(); layer.name = iconBlockName; tile.layer!.insertSublayer(layer, at: 0); return layer }()
+        let padding = CGFloat(CarbonLook.metrics.spacing05.value)
+        let width = tile.appIcon.frame.width + padding * 2
+        let isLTR = App.shared.userInterfaceLayoutDirection == .leftToRight
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        block.backgroundColor = CarbonLook.palette(theme).iconBlock.value.cgColor
+        block.frame = NSRect(x: isLTR ? 0 : tile.bounds.width - width, y: 0, width: width, height: tile.bounds.height)
+        CATransaction.commit()
     }
 }
 

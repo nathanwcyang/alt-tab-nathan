@@ -242,6 +242,7 @@ The spec's short names map to Carbon's real token names: `$border-subtle` → `b
 | `layer-selected-hover-01` | `#474747` | `#636363` |
 | `background-hover` | `rgba(141,141,141,0.16)` | `rgba(141,141,141,0.16)` |
 | `background-active` | `rgba(141,141,141,0.4)` | `rgba(141,141,141,0.4)` |
+| `gray-60` (palette, `@carbon/colors` `gray60`) | `#6f6f6f` | `#6f6f6f` |
 | `border-subtle-00` | `#393939` | `#525252` |
 | `border-subtle-01` | `#525252` | `#6f6f6f` |
 | `border-strong-01` | `#6f6f6f` | `#8d8d8d` |

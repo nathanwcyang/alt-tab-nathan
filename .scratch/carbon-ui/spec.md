@@ -203,6 +203,9 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 | 37 | Gap between status icons, and between an icon and the title | 4px (`$spacing-02`) |
 | 38 | "On every Space" status (no Carbon icon exists) | Upstream's star glyph, drawn in the Carbon icon color |
 | 39 | Hover buttons in Titles | None, as in Upstream (Titles never shows them); they become Carbon ghost buttons in the Thumbnails ticket |
+| 40 | Typeface (owner tailoring after the ticket 09 trial) | Apple's system font (SF Pro) at Carbon's sizes and line heights, no extra letter spacing; IBM Plex Sans removed |
+| 41 | Gap between the app icon and the title | 16px around the icon inside the icon block, then 16px (`$spacing-05`) from the block to the title, as in Carbon's Contained List |
+| 42 | Block behind each app icon (no Carbon rule) | A solid Gray 60 (`#6f6f6f`, Carbon palette) column, flush with the row's leading edge, the full height of the row, 16px wider than the icon on each side; the selected border runs over it |
 | 36 | Panel padding between the outline and the rows | 0: rows run edge to edge just inside the 1px outline, as in a Carbon menu (found in the ticket 04 preview; Upstream's 18pt had been kept by mistake) |
 
 ## Testing Decisions

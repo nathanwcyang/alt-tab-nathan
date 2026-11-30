@@ -41,7 +41,7 @@ final class SwitcherSearchField: NSSearchField {
         textColor = look.text.nsColor
         let font = CarbonSwitcher.font(size: CGFloat(look.font.size), cssWeight: look.font.weight)
         self.font = font
-        let placeholder: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: look.placeholder.nsColor, .kern: look.font.letterSpacing]
+        let placeholder: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: look.placeholder.nsColor, .kern: CarbonSwitcher.kern]
         placeholderAttributedString = NSAttributedString(string: NSLocalizedString("Search", comment: ""), attributes: placeholder)
         searchIcon.image = CarbonSwitcher.tinted(CarbonLook.icons.search.value, look.icon)
     }

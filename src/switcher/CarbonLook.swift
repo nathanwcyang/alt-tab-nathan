@@ -58,6 +58,7 @@ struct CarbonPalette {
     let layerHover01: CarbonToken<CarbonColor>
     let layerSelected01: CarbonToken<CarbonColor>
     let layerSelectedInverse: CarbonToken<CarbonColor>
+    let iconBlock: CarbonToken<CarbonColor>
     let borderSubtle00: CarbonToken<CarbonColor>
     let borderSubtle01: CarbonToken<CarbonColor>
     let borderStrong01: CarbonToken<CarbonColor>
@@ -132,6 +133,8 @@ enum CarbonLook {
         layerHover01: color("$layer-hover-01", "$g100", .hex(0x333333)),
         layerSelected01: color("$layer-selected-01", "$g100", .hex(0x393939)),
         layerSelectedInverse: color("$layer-selected-inverse", "$g100", .hex(0xf4f4f4)),
+        // Gap #42: the block behind each app icon, Carbon palette Gray 60 in both themes.
+        iconBlock: CarbonToken(token: "$gray-60", source: "@carbon/colors@11.62.0 gray60", value: .hex(0x6f6f6f)),
         borderSubtle00: color("$border-subtle-00", "$g100", .hex(0x393939)),
         borderSubtle01: color("$border-subtle-01", "$g100", .hex(0x525252)),
         borderStrong01: color("$border-strong-01", "$g100", .hex(0x6f6f6f)),
@@ -155,6 +158,8 @@ enum CarbonLook {
         layerHover01: color("$layer-hover-01", "$g90", .hex(0x474747)),
         layerSelected01: color("$layer-selected-01", "$g90", .hex(0x525252)),
         layerSelectedInverse: color("$layer-selected-inverse", "$g90", .hex(0xf4f4f4)),
+        // Gap #42: the block behind each app icon, Carbon palette Gray 60 in both themes.
+        iconBlock: CarbonToken(token: "$gray-60", source: "@carbon/colors@11.62.0 gray60", value: .hex(0x6f6f6f)),
         borderSubtle00: color("$border-subtle-00", "$g90", .hex(0x525252)),
         borderSubtle01: color("$border-subtle-01", "$g90", .hex(0x6f6f6f)),
         borderStrong01: color("$border-strong-01", "$g90", .hex(0x8d8d8d)),

@@ -8,9 +8,15 @@
 
 **Status:** ready-for-agent
 
-- [ ] Every icon used was confirmed in the MCP (via the token table)
+- [x] Every icon used was confirmed in the MCP (via the token table)
 - [ ] Icons are sharp on Retina and on a non-Retina or scaled display
 - [ ] Buttons respond with Carbon hover and pressed states, and still close, minimize, full-screen and quit correctly
 - [ ] At Small, the buttons fit inside the tile or are hidden. Never clipped.
 - [ ] The status icons, the Space number and the badge show correctly on a hidden, minimized, full-screen and badged window
-- [ ] Builds, and tests pass. One commit.
+- [x] Builds, and tests pass. One commit.
+
+**Hover buttons not built:** Upstream shows the close / minimize / full-screen / quit buttons only in the
+Thumbnails style (`TileOverView.showWindowControls` returns early for every other style), so Titles has no
+hover buttons to restyle. Adding them to Titles would change how the switcher works, which the spec rules out.
+The Carbon ghost buttons (`Close`, `Power` icons, `$background-hover` / `$background-active`, xs 24px) wait for
+the Thumbnails ticket after the go/stop point, or for the owner to ask for buttons on Titles.

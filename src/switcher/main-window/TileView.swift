@@ -11,7 +11,7 @@ class TileView: FlippedView {
     var appIconHighlight = noAnimation { CALayer() }
     var label = TileTitleView(font: Appearance.font)
     var statusIcons = StatusIconsView()
-    var dockLabelIcon = TileFontIconView(badgeSize: TileFontIconView.badgeBaseSize(forIconSize: TileView.iconSize().width))
+    var dockLabelIcon = CarbonSwitcher.dockBadge()
     var windowlessAppIndicator = WindowlessAppIndicator(tooltip: TileView.noOpenWindowToolTip)
     private var fullTitle = ""
     private var fullTitleWidth = CGFloat(0)
@@ -184,7 +184,7 @@ class TileView: FlippedView {
     /// current one (or hides) right away.
     private func rebuildDockLabelIcon() {
         dockLabelIcon.removeFromSuperview()
-        dockLabelIcon = TileFontIconView(badgeSize: TileFontIconView.badgeBaseSize(forIconSize: TileView.iconSize().width))
+        dockLabelIcon = CarbonSwitcher.dockBadge()
         addSubview(dockLabelIcon)
         TileView.disableImplicitLayerAnimations(on: dockLabelIcon)
         dockLabelIcon.shadow = TileView.makeShadow(Appearance.imagesShadowColor)
@@ -225,7 +225,7 @@ class TileView: FlippedView {
     /// The app-icon size follows the active shortcut's style and size, which can differ from the one
     /// this tile was built or last reset under.
     private func rebuildDockLabelIconIfIconSizeChanged() {
-        guard dockLabelIcon.symbolSize != TileFontIconView.badgeBaseSize(forIconSize: TileView.iconSize().width) else { return }
+        guard dockLabelIcon.symbolSize != TileFontIconView.badgeBaseSize(forIconSize: TileView.iconSize().width) || CarbonSwitcher.isStale(dockLabelIcon) else { return }
         rebuildDockLabelIcon()
     }
 

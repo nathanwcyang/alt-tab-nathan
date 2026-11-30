@@ -23,6 +23,14 @@ it to the Titles style; the other styles don't read it yet.
   every state; the secondary color at rest is a deliberate deviation.
 - **Type:** Small → `$label-01` (12), Medium → `$body-compact-01` (14), Large → `$body-compact-02` (16), each
   with Carbon's weight, line height (a multiple of the size) and letter spacing (gap #21).
+- **Status icons:** `$icon-secondary`, or `$icon-primary` when selected (Carbon's secondary-to-primary rule).
+  Each status slot is a 16px icon plus a `$spacing-02` (4) gap: 20 × 16.
+- **Icons:** `ViewOff`, `Minimize` and `Maximize` from `@carbon/icons@11.92.0` `svg/16/`, each the name of a
+  bundled template PDF (`resources/icons/carbon/`), tinted at draw time.
+- **Badge:** Carbon's badge indicator: `$support-error` fill, `$text-on-color` text in `$helper-text-01`
+  (12px, the badge's own type style), `$spacing-02` inline padding, `$spacing-01` bottom padding, min size
+  `$spacing-03` (8), max height `$spacing-05` (16). With text it is 16 tall and text width + 8 wide (rounded
+  up), at least 8; without text it is Carbon's 8 × 8 dot.
 - **Padding:** `$spacing-05` (16) on every tile, every style and size (gap #27).
 - **Style:** an input, but every style resolves the same today.
 - **Size:** `CarbonSize` has only small, medium and large. `size(_:)` maps AltTab's size after `Auto` is
@@ -39,11 +47,15 @@ it to the Titles style; the other styles don't read it yet.
 Mirrors `CarbonLookResolverTests.swift` 1:1.
 
 - **testPaletteMatchesTokenTable** — every color in both palettes equals the hex/rgba copied from the token table, and no palette entry is missing from that copy.
-- **testEveryValueHasTokenNameAndSource** — every field of both palettes and of the metrics is a `CarbonToken` with a non-empty token name and source (the "nothing invented" check).
+- **testEveryValueHasTokenNameAndSource** — every field of both palettes, the metrics and the icons is a `CarbonToken` with a non-empty token name and source (the "nothing invented" check).
 - **testLayersNeverShareAColor** — `$background`, `$layer-01`, `$layer-hover-01` and `$layer-selected-01` are four different colors in each theme.
-- **testEveryStyleSizeAndState** — theme × style × size × state returns the expected background, border, border width, title color, font size and padding.
+- **testEveryStyleSizeAndState** — theme × style × size × state returns the expected background, border, border width, title color, status icon color, font size and padding.
 - **testSelectedWinsOverHovered** — hovered and selected resolves as selected, and looks identical to selected.
 - **testTypeMapping** — Small, Medium and Large map to label-01, body-compact-01 and body-compact-02 with their full type values.
 - **testSizeMapping** — Small, Medium and Large map to themselves; Auto maps to Large.
 - **testLineHeightInPoints** — Small, Medium and Large give 16, 18 and 22 points.
 - **testPanel** — each theme's panel background, outline, outline width, corners and shadow.
+- **testIconsAreTheTableNamesAndBundledTemplates** — the icons are `ViewOff`, `Minimize` and `Maximize` from `@carbon/icons@11.92.0` `svg/16/`, each a `…Template` resource.
+- **testStatusIconCell** — a status slot is 20 × 16.
+- **testBadge** — each theme's badge fill, text color and type.
+- **testBadgeSize** — no text gives the 8 × 8 dot; one digit gives 16 × 16; four digits round the width up.

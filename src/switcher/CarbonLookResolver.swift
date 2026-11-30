@@ -22,8 +22,21 @@ struct CarbonTileLook: Equatable {
     let border: CarbonColor?
     let borderWidth: Double
     let title: CarbonColor
+    /// Status icons follow the title: secondary at rest, primary when selected.
+    let icon: CarbonColor
     let font: CarbonType
     let padding: Double
+}
+
+/// Carbon's badge indicator, from `components/badge-indicator/_badge-indicator.scss`.
+struct CarbonBadgeLook: Equatable {
+    let background: CarbonColor
+    let text: CarbonColor
+    let font: CarbonType
+    let paddingInline: Double
+    let paddingBottom: Double
+    let minSize: Double
+    let maxHeight: Double
 }
 
 struct CarbonPanelLook: Equatable {
@@ -47,12 +60,36 @@ enum CarbonLookResolver {
         let padding = CarbonLook.metrics.spacing05.value
         guard state == .selected else {
             let background = state == .hovered ? palette.layerHover01 : palette.layer01
-            return CarbonTileLook(background: background.value, border: nil, borderWidth: 0,
-                                  title: palette.textSecondary.value, font: font(size), padding: padding)
+            return CarbonTileLook(background: background.value, border: nil, borderWidth: 0, title: palette.textSecondary.value,
+                                  icon: palette.iconSecondary.value, font: font(size), padding: padding)
         }
         return CarbonTileLook(background: palette.layerSelected01.value, border: palette.layerSelectedInverse.value,
-                              borderWidth: CarbonLook.metrics.selectedTileBorderWidth.value,
-                              title: palette.textPrimary.value, font: font(size), padding: padding)
+                              borderWidth: CarbonLook.metrics.selectedTileBorderWidth.value, title: palette.textPrimary.value,
+                              icon: palette.iconPrimary.value, font: font(size), padding: padding)
+    }
+
+    /// One status slot: a 16px icon (or the Space number in `$label-01`, which is 16px tall) plus a
+    /// `$spacing-02` gap on its leading side, so icons never touch each other or the title.
+    static func statusIconCell() -> CGSize {
+        let metrics = CarbonLook.metrics
+        return CGSize(width: metrics.iconSize.value + metrics.spacing02.value, height: metrics.iconSize.value)
+    }
+
+    static func badge(_ theme: CarbonTheme) -> CarbonBadgeLook {
+        let palette = CarbonLook.palette(theme)
+        let metrics = CarbonLook.metrics
+        return CarbonBadgeLook(background: palette.supportError.value, text: palette.textOnColor.value, font: metrics.helperText01.value,
+                               paddingInline: metrics.spacing02.value, paddingBottom: metrics.spacing01.value,
+                               minSize: metrics.spacing03.value, maxHeight: metrics.spacing05.value)
+    }
+
+    /// The CSS box (border-box) for a badge whose text measures `textWidth`; 0 means no text, which is
+    /// Carbon's dot. Width is rounded up to a whole point so the text never clips.
+    static func badgeSize(_ look: CarbonBadgeLook, textWidth: Double) -> CGSize {
+        let lineHeight = textWidth > 0 ? lineHeight(look.font) : 0
+        let height = min(max(lineHeight + look.paddingBottom, look.minSize), look.maxHeight)
+        let width = max(textWidth + look.paddingInline * 2, look.minSize).rounded(.up)
+        return CGSize(width: width, height: height)
     }
 
     /// Takes `Appearance.resolvedSize`, which has already turned `Auto` into a concrete size; `.auto` still

@@ -87,7 +87,7 @@ class StatusIconsView: FlippedView {
     }
 
     func setSpaceNumber(_ number: Int) {
-        icons[Self.spaceIdx].symbol = Self.symbolForSpace(number)
+        icons[Self.spaceIdx].symbol = CarbonSwitcher.spaceSymbol(number) ?? Self.symbolForSpace(number)
         icons[Self.spaceIdx].tooltip = String(format: NSLocalizedString("Window is on Space %d", comment: ""), number)
     }
 
@@ -146,6 +146,7 @@ class StatusIconsView: FlippedView {
     override func draw(_ dirtyRect: NSRect) {
         guard visibleCount > 0 else { return }
         forEachVisibleIcon { icon, rect in
+            guard !CarbonSwitcher.drawStatusIcon(icon.symbol, rect, self) else { return }
             Self.cachedAttrString(for: icon.symbol).draw(at: rect.origin)
         }
     }

@@ -40,6 +40,24 @@ follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
 - **Script fallback** — with windows titled in Chinese, Japanese, Korean and Arabic, the titles show readable text in
   macOS's fallback font, never empty boxes, and the row height does not change.
 - **No shadow under icons** — app icons and the Dock badge have no shadow.
+- **Status icons** — with a hidden app, a minimized window and a full-screen window, their rows end in
+  Carbon's `ViewOff` (crossed eye), `Minimize` (arrows pointing in) and `Maximize` (arrows pointing out),
+  16pt, `#c6c6c6`, vertically centred on the title. On the selected row they turn `#f4f4f4`, and back when the
+  selection moves on. Two icons on one row sit 4pt apart and never touch the title. Hover each icon: the
+  tooltip still names its status.
+- **Space number** — with several Spaces, the Space slot shows a plain number ("2", "12") in IBM Plex Sans
+  12pt, in the same color as the title, with no circle. A window on every Space still shows Upstream's star
+  (Carbon has no icon for it).
+- **Dock badge** — with an app whose Dock icon has a badge (Mail with unread mail), its app icon carries a
+  red pill (`#fa4d56` in Gray 100, `#ff8389` in Gray 90) with white IBM Plex Sans 12pt digits, 16pt tall,
+  4pt of padding each side, on the icon's top-right corner as before. One digit is a near-circle; four digits
+  stay a pill. A badge longer than four characters is an 8pt dot.
+- **Icon sharpness** — on Retina and on a non-Retina or scaled display, the status icons have clean edges
+  with no blur or jaggies at every size.
+- **No hover buttons** — the Titles style still shows no close / minimize / full-screen / quit buttons on
+  hover, as in Upstream (they only exist on Thumbnails).
+- **Back to Upstream** — switch a shortcut to Thumbnails: the status icons are Upstream's circled glyphs and
+  the badge is Upstream's, with nothing left over from Titles.
 - **Always dark** — set AltTab's Theme preference to Light, then set macOS to light mode: the panel, its
   scrollers and the search field all stay dark.
 - **Auto size** — with the size set to Auto, the switcher picks Small, Medium or Large to fit, and the

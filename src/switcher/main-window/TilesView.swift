@@ -307,7 +307,7 @@ class TilesView {
     static func updateCachedSizes() {
         guard let firstView = TilesView.recycledViews.first else { return }
         layoutCache.labelHeight = labelLineHeight()
-        let iconCellSize = firstView.statusIcons.iconCellSize
+        let iconCellSize = CarbonSwitcher.statusIconCell ?? firstView.statusIcons.iconCellSize
         layoutCache.iconWidth = iconCellSize.width
         layoutCache.iconHeight = iconCellSize.height
         layoutCache.comfortableReadabilityWidth = TileView.widthOfComfortableReadability()

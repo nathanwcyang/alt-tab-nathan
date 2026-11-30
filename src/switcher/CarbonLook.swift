@@ -75,8 +75,13 @@ struct CarbonPalette {
 }
 
 struct CarbonMetrics {
+    let spacing01: CarbonToken<Double>
+    let spacing02: CarbonToken<Double>
+    let spacing03: CarbonToken<Double>
     let spacing05: CarbonToken<Double>
+    let iconSize: CarbonToken<Double>
     let label01: CarbonToken<CarbonType>
+    let helperText01: CarbonToken<CarbonType>
     let bodyCompact01: CarbonToken<CarbonType>
     let bodyCompact02: CarbonToken<CarbonType>
     let menuShadow: CarbonToken<CarbonShadow>
@@ -94,12 +99,20 @@ struct CarbonMetrics {
     let panelPadding: CarbonToken<Double>
 }
 
+/// Each value is the name of a template PDF in Resources, converted from the cited `@carbon/icons` SVG.
+struct CarbonIcons {
+    let viewOff: CarbonToken<String>
+    let minimize: CarbonToken<String>
+    let maximize: CarbonToken<String>
+}
+
 enum CarbonLook {
     private static let themes = "@carbon/themes@11.86.0 scss/generated/_themes.scss"
     private static let type = "@carbon/type@11.71.0 scss/_styles.scss + scss/_scale.scss"
     private static let styles = "@carbon/styles@1.120.0 scss/"
     private static let docs = "https://carbondesignsystem.com/building-blocks/"
     private static let spec = ".scratch/carbon-ui/spec.md"
+    private static let iconsPackage = "@carbon/icons@11.92.0 svg/16/"
 
     static func palette(_ theme: CarbonTheme) -> CarbonPalette {
         switch theme {
@@ -153,9 +166,15 @@ enum CarbonLook {
     )
 
     static let metrics = CarbonMetrics(
-        spacing05: CarbonToken(token: "$spacing-05", source: docs + "foundations/spacing/overview/#spacing-scale", value: 16),
+        spacing01: spacing("$spacing-01", 2),
+        spacing02: spacing("$spacing-02", 4),
+        spacing03: spacing("$spacing-03", 8),
+        spacing05: spacing("$spacing-05", 16),
+        iconSize: CarbonToken(token: "16px icon artboard", source: docs + "foundations/icons/guidelines/#sizing", value: 16),
         // Gap #21: Small/Medium/Large use these three styles.
         label01: typeToken("$label-01", CarbonType(size: 12, weight: 400, lineHeight: 1.33333, letterSpacing: 0.32)),
+        // The badge indicator's type style. The map has no weight, so it inherits the body's 400.
+        helperText01: typeToken("$helper-text-01", CarbonType(size: 12, weight: 400, lineHeight: 1.33333, letterSpacing: 0.32)),
         bodyCompact01: typeToken("$body-compact-01", CarbonType(size: 14, weight: 400, lineHeight: 1.28572, letterSpacing: 0.16)),
         bodyCompact02: typeToken("$body-compact-02", CarbonType(size: 16, weight: 400, lineHeight: 1.375, letterSpacing: 0)),
         // Gap #17: Carbon gives this shadow to menus, not to a panel. It has no token name of its own.
@@ -179,6 +198,20 @@ enum CarbonLook {
         // Gap #36: Carbon has no padding for a floating panel; rows run edge to edge, as in a Carbon menu.
         panelPadding: CarbonToken(token: "panel padding (deviation)", source: spec + " gap #36", value: 0)
     )
+
+    static let icons = CarbonIcons(
+        viewOff: icon("ViewOff", "view--off.svg", "carbon-view-offTemplate"),
+        minimize: icon("Minimize", "minimize.svg", "carbon-minimizeTemplate"),
+        maximize: icon("Maximize", "maximize.svg", "carbon-maximizeTemplate")
+    )
+
+    private static func spacing(_ token: String, _ value: Double) -> CarbonToken<Double> {
+        CarbonToken(token: token, source: docs + "foundations/spacing/overview/#spacing-scale", value: value)
+    }
+
+    private static func icon(_ token: String, _ file: String, _ resource: String) -> CarbonToken<String> {
+        CarbonToken(token: token, source: iconsPackage + file, value: resource)
+    }
 
     private static func color(_ token: String, _ themeMap: String, _ value: CarbonColor) -> CarbonToken<CarbonColor> {
         CarbonToken(token: token, source: themes + " " + themeMap, value: value)

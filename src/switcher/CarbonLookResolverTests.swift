@@ -36,7 +36,7 @@ final class CarbonLookResolverTests: XCTestCase {
     }
 
     func testEveryValueHasTokenNameAndSource() {
-        let containers: [Any] = [CarbonLook.gray100, CarbonLook.gray90, CarbonLook.metrics]
+        let containers: [Any] = [CarbonLook.gray100, CarbonLook.gray90, CarbonLook.metrics, CarbonLook.icons]
         for container in containers {
             for child in Mirror(reflecting: container).children {
                 guard let cited = child.value as? CarbonCited else {
@@ -78,6 +78,7 @@ final class CarbonLookResolverTests: XCTestCase {
                         XCTAssertEqual(look.border, selected ? .hex(0xf4f4f4) : nil, label)
                         XCTAssertEqual(look.borderWidth, selected ? 1 : 0, label)
                         XCTAssertEqual(look.title, .hex(selected ? 0xf4f4f4 : 0xc6c6c6), label)
+                        XCTAssertEqual(look.icon, .hex(selected ? 0xf4f4f4 : 0xc6c6c6), label)
                         XCTAssertEqual(look.font.size, expectedSize[size], label)
                         XCTAssertEqual(look.padding, 16, label)
                     }
@@ -123,6 +124,35 @@ final class CarbonLookResolverTests: XCTestCase {
             XCTAssertEqual(panel.cornerRadius, 0, "\(theme)")
             XCTAssertEqual(panel.shadow, CarbonShadow(x: 0, y: 2, blur: 6, spread: 0, color: .rgba(0, 0, 0, 0.2)), "\(theme)")
         }
+    }
+
+    func testIconsAreTheTableNamesAndBundledTemplates() {
+        let icons = CarbonLook.icons
+        XCTAssertEqual([icons.viewOff.token, icons.minimize.token, icons.maximize.token], ["ViewOff", "Minimize", "Maximize"])
+        for icon in [icons.viewOff, icons.minimize, icons.maximize] {
+            XCTAssertTrue(icon.source.hasPrefix("@carbon/icons@11.92.0 svg/16/"), icon.token)
+            XCTAssertTrue(icon.value.hasSuffix("Template"), icon.token)
+        }
+    }
+
+    func testStatusIconCell() {
+        XCTAssertEqual(CarbonLookResolver.statusIconCell(), CGSize(width: 20, height: 16))
+    }
+
+    func testBadge() {
+        for (theme, background) in [(CarbonTheme.gray100, 0xfa4d56), (.gray90, 0xff8389)] {
+            let badge = CarbonLookResolver.badge(theme)
+            XCTAssertEqual(badge.background, .hex(background), "\(theme)")
+            XCTAssertEqual(badge.text, .hex(0xffffff), "\(theme)")
+            XCTAssertEqual(badge.font, CarbonType(size: 12, weight: 400, lineHeight: 1.33333, letterSpacing: 0.32), "\(theme)")
+        }
+    }
+
+    func testBadgeSize() {
+        let badge = CarbonLookResolver.badge(.gray100)
+        XCTAssertEqual(CarbonLookResolver.badgeSize(badge, textWidth: 0), CGSize(width: 8, height: 8), "no text: Carbon's dot")
+        XCTAssertEqual(CarbonLookResolver.badgeSize(badge, textWidth: 7.2), CGSize(width: 16, height: 16), "one digit")
+        XCTAssertEqual(CarbonLookResolver.badgeSize(badge, textWidth: 28.5), CGSize(width: 37, height: 16), "four digits, rounded up")
     }
 
     private func colorEntries(_ palette: CarbonPalette) -> [CarbonToken<CarbonColor>] {

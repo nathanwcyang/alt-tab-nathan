@@ -54,6 +54,7 @@ enum CarbonSwitcher {
     static func repaint(_ tile: TileView) {
         paint(tile)
         tile.applySearchHighlight()
+        tile.statusIcons.needsDisplay = true
     }
 
     static func titleAttributes(_ tile: TileView, _ attributes: [NSAttributedString.Key: Any]) -> [NSAttributedString.Key: Any] {
@@ -64,11 +65,91 @@ enum CarbonSwitcher {
         var result = attributes
         result[.foregroundColor] = look.title.nsColor
         result[.kern] = look.font.letterSpacing
-        // TextKit sets the baseline at lineHeight + descender, at the bottom of the line box; CSS centres the
-        // glyphs in it. Lifting by the half-leading lands on CSS's baseline (measured on macOS 26 at 12/14/16pt).
-        result[.baselineOffset] = (lineHeight - (Appearance.font.ascender - Appearance.font.descender)) / 2
+        result[.baselineOffset] = baselineOffset(Appearance.font, lineHeight)
         return result
     }
+
+    /// TextKit sets the baseline at lineHeight + descender, at the bottom of the line box; CSS centres the
+    /// glyphs in it. Lifting by the half-leading lands on CSS's baseline (measured on macOS 26 at 12/14/16pt).
+    private static func baselineOffset(_ font: NSFont, _ lineHeight: CGFloat) -> CGFloat {
+        (lineHeight - (font.ascender - font.descender)) / 2
+    }
+
+    /// A centred, single-line box of the type's Carbon line height, for text outside the title.
+    static func textAttributes(_ type: CarbonType, _ color: CarbonColor) -> [NSAttributedString.Key: Any] {
+        let font = font(size: CGFloat(type.size), cssWeight: type.weight)
+        let lineHeight = CGFloat(CarbonLookResolver.lineHeight(type))
+        let paragraphStyle = NSMutableParagraphStyle()
+        paragraphStyle.alignment = .center
+        paragraphStyle.minimumLineHeight = lineHeight
+        paragraphStyle.maximumLineHeight = lineHeight
+        return [.font: font, .foregroundColor: color.nsColor, .kern: type.letterSpacing, .paragraphStyle: paragraphStyle,
+                .baselineOffset: baselineOffset(font, lineHeight)]
+    }
+
+    // MARK: - Status icons
+
+    /// Replaces Upstream's glyph cell, which is sized from the title font; `nil` keeps Upstream's.
+    static var statusIconCell: NSSize? { isActive ? CarbonLookResolver.statusIconCell() : nil }
+
+    /// In Carbon the Space slot holds the plain number; Upstream's circled-number glyph otherwise.
+    static func spaceSymbol(_ number: Int) -> String? { isActive ? String(number) : nil }
+
+    /// Draws the Carbon version of one status slot. Returns false for a symbol Carbon has no icon for (the
+    /// "every Space" star), which Upstream then draws.
+    static func drawStatusIcon(_ symbol: String, _ cell: NSRect, _ view: StatusIconsView) -> Bool {
+        guard isActive, let tile = view.superview as? TileView else { return false }
+        let look = tileLook(state(tile))
+        let side = CGFloat(CarbonLook.metrics.iconSize.value)
+        // The cell's `$spacing-02` gap sits on its leading side, towards the title.
+        let isLTR = App.shared.userInterfaceLayoutDirection == .leftToRight
+        let rect = NSRect(x: isLTR ? cell.maxX - side : cell.minX, y: cell.minY, width: side, height: side)
+        if let icon = statusIcon(symbol) {
+            tinted(icon, look.icon).draw(in: rect, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+            return true
+        }
+        guard Int(symbol) != nil else { return false }
+        NSAttributedString(string: symbol, attributes: textAttributes(CarbonLook.metrics.label01.value, look.title)).draw(in: rect)
+        return true
+    }
+
+    private static func statusIcon(_ symbol: String) -> String? {
+        let icons = CarbonLook.icons
+        switch symbol {
+            case Symbols.circledSlashSign.rawValue: return icons.viewOff.value
+            case Symbols.circledMinusSign.rawValue: return icons.minimize.value
+            case Symbols.circledPlusSign.rawValue: return icons.maximize.value
+            default: return nil
+        }
+    }
+
+    private static var tintedIcons = [String: NSImage]()
+
+    /// The PDF stays vector: the drawing handler re-renders at each backing scale, so icons are sharp on any display.
+    private static func tinted(_ name: String, _ color: CarbonColor) -> NSImage {
+        let key = "\(name) \(color)"
+        if let cached = tintedIcons[key] { return cached }
+        let template = NSImage(named: name)!
+        let image = NSImage(size: template.size, flipped: false) { rect in
+            template.draw(in: rect)
+            color.nsColor.set()
+            rect.fill(using: .sourceAtop)
+            return true
+        }
+        tintedIcons[key] = image
+        return image
+    }
+
+    // MARK: - Dock badge
+
+    /// Carbon's badge in Titles, Upstream's elsewhere. `badgeSize` keeps Upstream's rebuild-on-icon-size check working.
+    static func dockBadge() -> TileFontIconView {
+        let badgeSize = TileFontIconView.badgeBaseSize(forIconSize: TileView.iconSize().width)
+        return isActive ? CarbonBadgeView(badgeSize: badgeSize) : TileFontIconView(badgeSize: badgeSize)
+    }
+
+    /// Tiles are reused across styles, so the badge is rebuilt when the style moves in or out of Carbon.
+    static func isStale(_ badge: TileFontIconView) -> Bool { (badge is CarbonBadgeView) != isActive }
 
     private static func tileLook(_ state: CarbonTileState) -> CarbonTileLook {
         CarbonLookResolver.tile(theme, .titles, size, state)
@@ -131,6 +212,40 @@ private final class CarbonPanelSurface: NSView {
         super.setFrameSize(newSize)
         let spread = CGFloat(CarbonLookResolver.panel(CarbonSwitcher.theme).shadow.spread)
         layer?.shadowPath = CGPath(rect: bounds.insetBy(dx: -spread, dy: -spread), transform: nil)
+    }
+}
+
+/// Carbon's badge indicator with number, anchored to the top-right of its frame like Upstream's badge.
+/// More than 4 characters becomes Carbon's 8px dot (Upstream draws an empty badge there).
+final class CarbonBadgeView: TileFontIconView {
+    init(badgeSize: CGFloat) {
+        super.init(rendering: .badge, initialText: "0", size: badgeSize, symbolColor: .clear, badgeFillColor: .clear, badgeTextColor: .clear)
+        let widest = Self.size(Self.string("8888"))
+        frame.size = NSSize(width: widest.width, height: widest.height)
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+
+    override func draw(_ dirtyRect: NSRect) {
+        let string = Self.string(text)
+        let size = Self.size(string)
+        let rect = NSRect(x: frame.width - size.width, y: frame.height - size.height, width: size.width, height: size.height)
+        Self.look.background.nsColor.setFill()
+        NSBezierPath(roundedRect: rect, xRadius: min(size.width, size.height) / 2, yRadius: min(size.width, size.height) / 2).fill()
+        guard !text.isEmpty else { return }
+        // The text's line box starts at the top: Carbon's padding is only at the bottom, and the max height clips it.
+        let lineHeight = CGFloat(CarbonLookResolver.lineHeight(Self.look.font))
+        string.draw(in: NSRect(x: rect.minX, y: rect.maxY - lineHeight, width: rect.width, height: lineHeight))
+    }
+
+    private static var look: CarbonBadgeLook { CarbonLookResolver.badge(CarbonSwitcher.theme) }
+
+    private static func string(_ text: String) -> NSAttributedString {
+        NSAttributedString(string: text, attributes: CarbonSwitcher.textAttributes(look.font, look.text))
+    }
+
+    private static func size(_ string: NSAttributedString) -> CGSize {
+        CarbonLookResolver.badgeSize(look, textWidth: string.length == 0 ? 0 : string.size().width)
     }
 }
 

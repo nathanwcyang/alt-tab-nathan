@@ -413,7 +413,7 @@ class TileView: FlippedView {
     }
 
     private func markSearchMatch(_ attributed: NSMutableAttributedString, _ range: NSRange) {
-        guard !CarbonSwitcher.markSearchMatch(attributed, range, self) else { return }
+        guard !CarbonSwitcher.markSearchMatch(attributed, range) else { return }
         attributed.addAttribute(TileTitleView.searchHighlightBackgroundKey, value: Appearance.searchMatchHighlightColor, range: range)
         attributed.addAttribute(.foregroundColor, value: Appearance.searchMatchForegroundColor, range: range)
     }

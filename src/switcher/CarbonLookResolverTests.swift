@@ -153,22 +153,13 @@ final class CarbonLookResolverTests: XCTestCase {
                 XCTAssertEqual(look.height, 40, label)
                 XCTAssertEqual(look.padding, 0, label)
             }
-            XCTAssertEqual(CarbonLookResolver.searchMatch(theme, isSelected: false).background, .hex(highlight), "\(theme)")
+            XCTAssertEqual(CarbonLookResolver.searchMatch(theme), .hex(highlight), "\(theme)")
         }
     }
 
     func testSearchMatch() {
         for theme in CarbonTheme.allCases {
-            for selected in [false, true] {
-                let look = CarbonLookResolver.searchMatch(theme, isSelected: selected)
-                XCTAssertEqual(look.background, CarbonLook.palette(theme).highlight.value, "\(theme) \(selected)")
-                XCTAssertNil(look.foreground, "title color stays as it is")
-                XCTAssertNil(look.weight)
-            }
-            let resting = CarbonLookResolver.searchMatch(theme, isSelected: false, selectedRowUsesHighlight: true)
-            XCTAssertEqual(resting, CarbonLookResolver.searchMatch(theme, isSelected: false), "only the selected row changes")
-            let bold = CarbonLookResolver.searchMatch(theme, isSelected: true, selectedRowUsesHighlight: true)
-            XCTAssertEqual(bold, CarbonSearchMatchLook(background: nil, foreground: .hex(0xf4f4f4), weight: 600), "\(theme)")
+            XCTAssertEqual(CarbonLookResolver.searchMatch(theme), CarbonLook.palette(theme).highlight.value, "\(theme)")
         }
     }
 

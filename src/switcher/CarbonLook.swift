@@ -103,7 +103,6 @@ struct CarbonMetrics {
     let titleLetterSpacing: CarbonToken<Double>
     let searchFocusOutlineWidth: CarbonToken<Double>
     let searchPadding: CarbonToken<Double>
-    let searchBoldWeight: CarbonToken<Int>
 }
 
 /// Each value is the name of a template PDF in Resources, converted from the cited `@carbon/icons` SVG.
@@ -220,9 +219,7 @@ enum CarbonLook {
         // Carbon draws the search focus as `focus-outline('outline')`, 2px solid `$focus`.
         searchFocusOutlineWidth: CarbonToken(token: "focus-outline('outline')", source: styles + "utilities/_focus-outline.scss", value: 2),
         // Gap #36 again: Carbon gives no spacing around a search field inside a panel, so it sits flush like the rows.
-        searchPadding: CarbonToken(token: "search field padding (deviation)", source: spec + " gap #36", value: 0),
-        // The fallback when the selected row is filled with `$highlight`: matches turn SemiBold instead (gap #25).
-        searchBoldWeight: CarbonToken(token: "SemiBold match (gap #25 fallback)", source: spec + " gap #25", value: 600)
+        searchPadding: CarbonToken(token: "search field padding (deviation)", source: spec + " gap #36", value: 0)
     )
 
     static let icons = CarbonIcons(

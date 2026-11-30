@@ -21,7 +21,7 @@ enum CarbonSwitcher {
     static func applyToAppearance() {
         guard isActive else { return }
         Appearance.fontHeight = CGFloat(type.size)
-        Appearance.font = font(size: Appearance.fontHeight, cssWeight: type.weight)
+        Appearance.font = font(size: Appearance.fontHeight)
         Appearance.edgeInsetsSize = CGFloat(tileLook(.resting).padding)
         // Rows run to the panel edge (gaps #36, #43). The tile grid also puts its gutter on the outer edges, so the
         // padding is pulled in by one gutter: the 1px gaps then show only between rows.
@@ -68,7 +68,7 @@ enum CarbonSwitcher {
 
     /// A centred, single-line box of the type's Carbon line height, for text outside the title.
     static func textAttributes(_ type: CarbonType, _ color: CarbonColor) -> [NSAttributedString.Key: Any] {
-        let font = font(size: CGFloat(type.size), cssWeight: type.weight)
+        let font = font(size: CGFloat(type.size))
         let lineHeight = CGFloat(CarbonLookResolver.lineHeight(type))
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.alignment = .center
@@ -152,9 +152,6 @@ enum CarbonSwitcher {
 
     // MARK: - Search
 
-    /// Gap #25: matches use `$highlight`. Ticket 09 sets this to true if the selected row becomes a `$highlight` fill.
-    private static let selectedRowUsesHighlight = false
-
     static var searchLook: CarbonSearchLook? { isActive ? CarbonLookResolver.search(theme, size) : nil }
 
     /// The field fills the panel's width like the rows, with no gap above or below it (gap #36). `nil` keeps Upstream's.
@@ -171,12 +168,9 @@ enum CarbonSwitcher {
     static var searchHighlightColor: NSColor? { isActive ? CarbonLook.palette(theme).highlight.value.nsColor : nil }
 
     /// Marks one matched run of a title. Returns false outside Carbon, for Upstream to mark it. The title color stays.
-    static func markSearchMatch(_ attributed: NSMutableAttributedString, _ range: NSRange, _ tile: TileView) -> Bool {
+    static func markSearchMatch(_ attributed: NSMutableAttributedString, _ range: NSRange) -> Bool {
         guard isActive else { return false }
-        let match = CarbonLookResolver.searchMatch(theme, isSelected: state(tile) == .selected, selectedRowUsesHighlight: selectedRowUsesHighlight)
-        match.background.map { attributed.addAttribute(TileTitleView.searchHighlightBackgroundKey, value: $0.nsColor, range: range) }
-        match.foreground.map { attributed.addAttribute(.foregroundColor, value: $0.nsColor, range: range) }
-        match.weight.map { attributed.addAttribute(.font, value: font(size: Appearance.fontHeight, cssWeight: $0), range: range) }
+        attributed.addAttribute(TileTitleView.searchHighlightBackgroundKey, value: CarbonLookResolver.searchMatch(theme).nsColor, range: range)
         return true
     }
 
@@ -192,9 +186,7 @@ enum CarbonSwitcher {
 
     /// Gap #40: the system font (SF Pro, which picks Text or Display by size) instead of Carbon's IBM Plex Sans, at
     /// Carbon's sizes and line heights.
-    static func font(size: CGFloat, cssWeight: Int) -> NSFont {
-        NSFont.systemFont(ofSize: size, weight: cssWeight >= 600 ? .semibold : .regular)
-    }
+    static func font(size: CGFloat) -> NSFont { NSFont.systemFont(ofSize: size) }
 
     /// Gap #44: SF Pro reads cramped at these sizes, so every size gets the owner's 0.5px letter spacing.
     static var kern: Double { CarbonLook.metrics.titleLetterSpacing.value }

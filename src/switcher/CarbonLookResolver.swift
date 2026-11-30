@@ -63,14 +63,6 @@ struct CarbonSearchLook: Equatable {
     let padding: Double
 }
 
-/// How a matched run of letters is drawn. The title color is never changed, so `nil` leaves it as it is.
-struct CarbonSearchMatchLook: Equatable {
-    let background: CarbonColor?
-    let foreground: CarbonColor?
-    /// `nil` keeps the title's weight.
-    let weight: Int?
-}
-
 enum CarbonLookResolver {
     /// Selection always wins over hover (gap #29).
     static func state(isSelected: Bool, isHovered: Bool) -> CarbonTileState {
@@ -151,15 +143,8 @@ enum CarbonLookResolver {
                                 height: metrics.heightMd.value, padding: metrics.searchPadding.value)
     }
 
-    /// `selectedRowUsesHighlight` is for when the selected row is itself filled with `$highlight` (owner decision
-    /// pending at ticket 09): a `$highlight` chip would vanish there, so that row's matches are SemiBold instead.
-    static func searchMatch(_ theme: CarbonTheme, isSelected: Bool, selectedRowUsesHighlight: Bool = false) -> CarbonSearchMatchLook {
-        let palette = CarbonLook.palette(theme)
-        guard isSelected && selectedRowUsesHighlight else {
-            return CarbonSearchMatchLook(background: palette.highlight.value, foreground: nil, weight: nil)
-        }
-        return CarbonSearchMatchLook(background: nil, foreground: palette.textPrimary.value, weight: CarbonLook.metrics.searchBoldWeight.value)
-    }
+    /// Matched letters get a `$highlight` background and keep the title color (gap #25).
+    static func searchMatch(_ theme: CarbonTheme) -> CarbonColor { CarbonLook.palette(theme).highlight.value }
 
     static func panel(_ theme: CarbonTheme) -> CarbonPanelLook {
         let palette = CarbonLook.palette(theme)

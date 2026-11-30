@@ -39,7 +39,7 @@ final class SwitcherSearchField: NSSearchField {
         focusRingType = .none
         backgroundColor = look.background.nsColor
         textColor = look.text.nsColor
-        let font = CarbonSwitcher.font(size: CGFloat(look.font.size), cssWeight: look.font.weight)
+        let font = CarbonSwitcher.font(size: CGFloat(look.font.size))
         self.font = font
         let placeholder: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: look.placeholder.nsColor, .kern: CarbonSwitcher.kern]
         placeholderAttributedString = NSAttributedString(string: NSLocalizedString("Search", comment: ""), attributes: placeholder)

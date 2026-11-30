@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The `selectedRowUsesHighlight` flag, the bold branch in the resolver's search-match function, its `weight` field, the `searchBoldWeight` token, and the SemiBold mapping if nothing else uses it are gone
-- [ ] Tests and specs no longer mention the fallback; the remaining search-match test still passes
-- [ ] Search matches look exactly as before
-- [ ] Builds, and tests pass. One commit.
+- [x] The `selectedRowUsesHighlight` flag, the bold branch in the resolver's search-match function, its `weight` field, the `searchBoldWeight` token, and the SemiBold mapping if nothing else uses it are gone
+- [x] Tests and specs no longer mention the fallback; the remaining search-match test still passes
+- [x] Search matches look exactly as before
+- [x] Builds, and tests pass. One commit.

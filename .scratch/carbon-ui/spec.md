@@ -1,5 +1,7 @@
 # Spec: Carbon switcher
 
+> **Scope change (2026-11-30):** the owner only ever uses the **Titles** style. The Carbon work covers Titles only; Thumbnails and App Icons stay exactly as Upstream draws them, and no further code is written for them. Stories and decisions below that mention Thumbnails or App Icons are out of scope.
+
 **Status:** ready-for-agent
 
 ## Problem Statement
@@ -202,7 +204,7 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 | 35 | Same icon for an action and its status | Allowed |
 | 37 | Gap between status icons, and between an icon and the title | 4px (`$spacing-02`) |
 | 38 | "On every Space" status (no Carbon icon exists) | Upstream's star glyph, drawn in the Carbon icon color |
-| 39 | Hover buttons in Titles | None, as in Upstream (Titles never shows them); they become Carbon ghost buttons in the Thumbnails ticket |
+| 39 | Hover buttons in Titles | None, as in Upstream (Titles never shows them). Thumbnails is out of scope, so they are not restyled |
 | 40 | Typeface (owner tailoring after the ticket 09 trial) | Apple's system font (SF Pro) at Carbon's sizes and line heights; letter spacing per #44; IBM Plex Sans removed |
 | 41 | Gap between the app icon and the title | 16px around the icon inside the icon block, then 16px (`$spacing-05`) from the block to the title, as in Carbon's Contained List |
 | 42 | Block behind each app icon (no Carbon rule) | A solid column in the theme's `$background` (Gray 100 `#161616`; Gray 90 theme `#262626`), flush with the row's leading edge, the full height of the row, 16px wider than the icon on each side; it merges with the gaps into one dark strip, and the selected border runs over it (was Gray 60 until the owner compared both) |
@@ -234,6 +236,8 @@ The work goes in stages with a stop point. The Titles style ships first, the own
 - **The revert ticket** is checked by comparing it to Upstream's look on macOS 26, using the existing panel background scenarios as they stood before the Fork changed them.
 
 ## Out of Scope
+
+- The Thumbnails and App Icons styles (scope change, 2026-11-30): they keep Upstream's look.
 
 - A light Carbon theme (White, Gray 10).
 - Restyling the Settings window, the menu-bar menu, onboarding, or the Pro popovers (except for the temporary picker).

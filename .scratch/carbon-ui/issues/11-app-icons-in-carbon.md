@@ -6,9 +6,14 @@
 
 **Blocked by:** 09 (with a **go**), 10 (same files)
 
-**Status:** ready-for-agent
+**Status:** wontfix
 
 - [ ] App Icons at Small, Medium and Large passes the checklist in both grays
 - [ ] No glass is left in any style
 - [ ] Resolver tests extended to the App Icons style
 - [ ] Builds, and tests pass. One commit.
+
+
+## Comments
+
+2026-11-30: The owner only ever uses the Titles style, so the Carbon work stops at Titles. Thumbnails and App Icons stay exactly as Upstream draws them. (Ticket 10's commit was reverted.)

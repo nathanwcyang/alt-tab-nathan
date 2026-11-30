@@ -4,7 +4,7 @@
 
 **What to build:** The owner chooses Gray 100 or Gray 90. The winner is hard-coded, and the temporary picker, its stored preference key and any saved value are removed. Settings › Appearance goes back to Upstream's.
 
-**Blocked by:** 11
+**Blocked by:** 09 (10 and 11 are wontfix: Titles only)
 
 **Status:** ready-for-human
 

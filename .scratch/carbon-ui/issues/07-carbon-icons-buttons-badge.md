@@ -20,3 +20,6 @@ Thumbnails style (`TileOverView.showWindowControls` returns early for every othe
 hover buttons to restyle. Adding them to Titles would change how the switcher works, which the spec rules out.
 The Carbon ghost buttons (`Close`, `Power` icons, `$background-hover` / `$background-active`, xs 24px) wait for
 the Thumbnails ticket after the go/stop point, or for the owner to ask for buttons on Titles.
+
+
+2026-11-30: The hover buttons were moved to ticket 10, which is now wontfix (Titles only). Titles never shows hover buttons, so they stay Upstream's.

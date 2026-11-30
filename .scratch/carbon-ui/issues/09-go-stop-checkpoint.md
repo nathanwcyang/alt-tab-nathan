@@ -12,3 +12,7 @@
 - [ ] The owner has worked through the Titles checklist
 - [ ] Owner's decision recorded here: go / stop, plus any new gaps or tweaks for later
 - [ ] On stop: the Personal build is reinstalled and confirmed working
+- [ ] Owner decides the selected row's color after living with it (raised during the ticket 04 preview). All options use Carbon tokens:
+  - A: keep the Selectable Tile look, `$layer-selected-01` fill + `$layer-selected-inverse` border
+  - B: `$highlight` fill + `$border-interactive` (#4589ff) border. Search matches would then need bold instead of `$highlight`.
+  - C: `$layer-selected-01` fill + `$border-interactive` border

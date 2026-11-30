@@ -6,9 +6,9 @@
 
 **Blocked by:** 12 (done)
 
-**Status:** ready-for-agent
+**Status:** done (2026-11-30, tag personal-20261130-003202)
 
-- [ ] `carbon-ui` is merged into `personal` with no lost Upstream changes
-- [ ] The Personal build is rebuilt, installed and confirmed running, with the Carbon look
+- [x] `carbon-ui` is merged into `personal` with no lost Upstream changes
+- [x] The Personal build is rebuilt, installed and confirmed running, with the Carbon look
 - [x] The glossary and the switcher Specs.md describe the Carbon look accurately
 - [ ] Pushed to the Fork, after the owner approves the push

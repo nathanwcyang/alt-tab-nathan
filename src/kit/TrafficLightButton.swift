@@ -2,7 +2,7 @@ import Cocoa
 import Foundation
 
 class TrafficLightButton: NSButton {
-    static let size = CGFloat(16)
+    static var size: CGFloat { CarbonSwitcher.windowControlSize ?? 16 }
     static let spacing = CGFloat(8)
     var isMouseOver = false
     var type: TrafficLightButtonType!
@@ -34,6 +34,7 @@ class TrafficLightButton: NSButton {
     }
 
     override func draw(_ dirtyRect: NSRect) {
+        guard !CarbonSwitcher.drawWindowControl(self) else { return }
         let (diskBackgroundColor, diskStrokeColor, symbolColor) = colors()
         let disk = drawDisk(diskBackgroundColor, diskStrokeColor)
         drawSymbol(symbolColor)

@@ -6,7 +6,7 @@ themselves are unit-tested in `CarbonLookResolverTests.swift`.
 ## Summary
 
 The switcher panel's background is one of four views, picked by `requiredEffectViewKind()`: the Carbon
-panel for the Titles style (any macOS), frosted (macOS 25 and earlier), regular glass, or the private
+panel for the Titles and Thumbnails styles (any macOS), frosted (macOS 25 and earlier), regular glass, or the private
 clear-glass variant used by App Icons. `TilesView` caches one instance per kind and calls
 `updateAppearance()` on reuse, so anything that varies with style or size has to be re-applied there rather
 than at construction.
@@ -62,23 +62,23 @@ follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
 - **Search matches** — type part of a title: the matched letters sit on a `#001d6c` (Gray 90: `#002d9c`) navy
   chip with the title color unchanged and no yellow anywhere, on a resting row, a hovered row and the selected
   row (`#393939`), and when an app name matches the halo behind its icon is navy too. Letters stay readable.
-- **Back to Upstream (search)** — in Thumbnails or App Icons the search field is the system pill and matches
+- **Back to Upstream (search)** — in App Icons the search field is the system pill and matches
   are yellow with dark text, as before.
 - **Icon sharpness** — on Retina and on a non-Retina or scaled display, the status icons have clean edges
   with no blur or jaggies at every size.
 - **No hover buttons** — the Titles style still shows no close / minimize / full-screen / quit buttons on
   hover, as in Upstream (they only exist on Thumbnails).
-- **Back to Upstream** — switch a shortcut to Thumbnails: the status icons are Upstream's circled glyphs and
-  the badge is Upstream's, with nothing left over from Titles.
+- **Back to Upstream** — switch a shortcut to App Icons: the badge is Upstream's, with nothing left over from
+  Titles.
 - **Always dark** — set AltTab's Theme preference to Light, then set macOS to light mode: the panel, its
   scrollers and the search field all stay dark.
 - **Auto size** — with the size set to Auto, the switcher picks Small, Medium or Large to fit, and the
   Carbon type and padding match the size it picked.
 - **Reduce Transparency and Increase Contrast** — turn each on and summon Titles: the panel looks the same.
 - **Non-Retina or scaled display** — the outline, gutters and selected border are crisp single lines.
-- **Mixed shortcuts** — give one shortcut Titles and another Thumbnails. Alternate between them: Titles is
-  Carbon every time and Thumbnails is Upstream's every time (glass, accent highlight, rounded tiles, icon
-  shadows), with nothing left over from the other style.
+- **Mixed shortcuts** — give one shortcut Titles, one Thumbnails and one App Icons. Alternate between them:
+  Titles and Thumbnails are Carbon every time and App Icons is Upstream's every time (glass, accent highlight,
+  rounded tiles, icon shadows), with nothing left over from the other styles.
 
 ### Carbon theme picker (temporary, removed in ticket 12)
 
@@ -88,14 +88,43 @@ follow Carbon's Selectable Tile; see `CarbonLookResolverSpecs.md`.
   No restart in between.
 - **Persists across relaunch** — pick Gray 90, quit and relaunch AltTab: the picker still reads Gray 90 and Titles
   opens in Gray 90.
-- **Only Titles** — with Thumbnails or App Icons, the picker changes nothing.
+- **Only Carbon styles** — the picker flips Titles and Thumbnails; with App Icons it changes nothing.
 
-### Thumbnails and App Icons (Upstream)
+### Thumbnails (Carbon Gray 100)
+
+Everything under Titles above holds for Thumbnails too (panel, shadow, tile colors, selection and hover, type,
+status icons, Space number, badge, search field and matches, always dark, Auto size, accessibility settings,
+crisp 1px lines). What differs:
+
+- **Grid to the edge** — summon Thumbnails at Small, Medium and Large with enough windows for several rows. The
+  widest row touches the panel's left and right edges and the first and last rows touch its top and bottom, with
+  no outline; between tiles, across and down, there is only a 1px `#161616` line. A shorter row sits centred,
+  with panel `#161616` on either side of it.
+- **Selected border in the grid** — select a tile in the middle of the grid: its 1px `#78a9ff` border covers the
+  1px lines on all four sides, so no dark line runs between it and any neighbour. Select a tile on each edge and
+  corner: the border never draws outside the panel, and on a side with no neighbour (the panel edge, or beside a
+  short centred row) it sits on the tile's own edge.
+- **Header icon block** — each tile has a `#161616` (Gray 90: `#262626`) block behind its app icon, flush with the
+  tile's top-left corner, as tall as the icon row plus 16pt above and below and 16pt wider than the icon on each
+  side; the title starts 16pt after the block. It does not run down beside the window's picture. On the selected
+  tile the blue border runs over the block.
+- **Window pictures untouched** — thumbnails show exactly as before, with no shadow under them, on Small, Medium
+  and Large. Over a white window, the picture sits inside the tile's 16pt of `#262626` padding; check that it
+  still reads as separate from the tile and that the selection is still obvious.
+- **Hover buttons** — hover a tile: close, minimize, full screen and quit show as Carbon `Close`, `Minimize`,
+  `Maximize` and `Power` icons, 16pt in `#f4f4f4`, each in a 24pt square, at the thumbnail's top-left as before,
+  with no colored circles. At rest the square is transparent; under the pointer it is `rgba(141,141,141,0.16)`;
+  while the mouse button is held on it, `rgba(141,141,141,0.4)`. No focus ring. Each still closes, minimizes,
+  toggles full screen or quits, and a button the window can't use is hidden as before. Check the icons over a
+  white window's picture and a dark one.
+- **Hover buttons off** — turn on "Hide colored circles on mouse hover" in Settings: no hover buttons appear.
+- **Opening speed** — with 30+ windows open, Thumbnails opens no slower than before.
+
+### App Icons (Upstream)
 
 - **Glass corners clip to the glass shape** — the backing layer clips to the same continuous corner
   radius as `NSGlassEffectView`, which bounds the rectangular corner artifacts of
-  [#5757](https://github.com/lwouis/alt-tab-macos/issues/5757). Summon and dismiss Thumbnails
-  repeatedly (43pt corners), and change App Icons sizes (50pt, 55pt, 75pt corners). Inspect all four
+  [#5757](https://github.com/lwouis/alt-tab-macos/issues/5757). Change App Icons sizes (50pt, 55pt, 75pt corners). Inspect all four
   corners in light and dark appearances, including against contrasting backgrounds. Selection, scrolling
   and search stay usable.
 - **Recheck on later macOS builds** — this works around a rendering bug rather than identifying it.

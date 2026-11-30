@@ -112,6 +112,8 @@ struct CarbonIcons {
     let minimize: CarbonToken<String>
     let maximize: CarbonToken<String>
     let search: CarbonToken<String>
+    let close: CarbonToken<String>
+    let power: CarbonToken<String>
 }
 
 enum CarbonLook {
@@ -120,7 +122,7 @@ enum CarbonLook {
     private static let styles = "@carbon/styles@1.120.0 scss/"
     private static let docs = "https://carbondesignsystem.com/building-blocks/"
     private static let spec = ".scratch/carbon-ui/spec.md"
-    private static let iconsPackage = "@carbon/icons@11.92.0 svg/16/"
+    private static let iconsPackage = "@carbon/icons@11.92.0 svg/"
 
     static func palette(_ theme: CarbonTheme) -> CarbonPalette {
         switch theme {
@@ -137,7 +139,7 @@ enum CarbonLook {
         layerSelectedInverse: color("$layer-selected-inverse", "$g100", .hex(0xf4f4f4)),
         // Gap #45: the selected row's border, Carbon Blue 40.
         linkPrimary: color("$link-primary", "$g100", .hex(0x78a9ff)),
-        // Gap #42: the block behind each app icon is the theme's `$background` (Gray 100 here).
+        // Gaps #42 and #47: the block behind each app icon is the theme's `$background` (Gray 100 here).
         iconBlock: color("$background", "$g100", .hex(0x161616)),
         borderSubtle00: color("$border-subtle-00", "$g100", .hex(0x393939)),
         borderSubtle01: color("$border-subtle-01", "$g100", .hex(0x525252)),
@@ -164,7 +166,7 @@ enum CarbonLook {
         layerSelectedInverse: color("$layer-selected-inverse", "$g90", .hex(0xf4f4f4)),
         // Gap #45: the selected row's border, Carbon Blue 40.
         linkPrimary: color("$link-primary", "$g90", .hex(0x78a9ff)),
-        // Gap #42: the block behind each app icon is the theme's `$background`.
+        // Gaps #42 and #47: the block behind each app icon is the theme's `$background`.
         iconBlock: color("$background", "$g90", .hex(0x262626)),
         borderSubtle00: color("$border-subtle-00", "$g90", .hex(0x525252)),
         borderSubtle01: color("$border-subtle-01", "$g90", .hex(0x6f6f6f)),
@@ -229,15 +231,18 @@ enum CarbonLook {
         viewOff: icon("ViewOff", "view--off.svg", "carbon-view-offTemplate"),
         minimize: icon("Minimize", "minimize.svg", "carbon-minimizeTemplate"),
         maximize: icon("Maximize", "maximize.svg", "carbon-maximizeTemplate"),
-        search: icon("Search", "search.svg", "carbon-searchTemplate")
+        search: icon("Search", "search.svg", "carbon-searchTemplate"),
+        // Carbon ships `Close` only on the 32px artboard; it is drawn at 16 like the others.
+        close: icon("Close", "close.svg", "carbon-closeTemplate", artboard: 32),
+        power: icon("Power", "power.svg", "carbon-powerTemplate")
     )
 
     private static func spacing(_ token: String, _ value: Double) -> CarbonToken<Double> {
         CarbonToken(token: token, source: docs + "foundations/spacing/overview/#spacing-scale", value: value)
     }
 
-    private static func icon(_ token: String, _ file: String, _ resource: String) -> CarbonToken<String> {
-        CarbonToken(token: token, source: iconsPackage + file, value: resource)
+    private static func icon(_ token: String, _ file: String, _ resource: String, artboard: Int = 16) -> CarbonToken<String> {
+        CarbonToken(token: token, source: iconsPackage + "\(artboard)/" + file, value: resource)
     }
 
     private static func color(_ token: String, _ themeMap: String, _ value: CarbonColor) -> CarbonToken<CarbonColor> {

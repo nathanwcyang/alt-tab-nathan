@@ -84,12 +84,14 @@ class CursorEvents {
         mouseDownInsideSearchField = false
         guard isPointerInsideUi() else { return nil }
         mouseDownTarget = (findButtonUnderPointer() ?? findTileViewUnderPointer()) as AnyObject?
+        CarbonSwitcher.press(mouseDownTarget, true)
         return nil
     }
 
     private static func handleLeftMouseUp(_ cgEvent: CGEvent) -> Unmanaged<CGEvent>? {
         let sawDown = sawLeftMouseDown
         sawLeftMouseDown = false
+        CarbonSwitcher.press(mouseDownTarget, false)
         if searchHintClick.end(inside: SearchDiscoveryHint.shared.containsMouseLocation) {
             mouseDownTarget = nil
             return Unmanaged.passUnretained(cgEvent)
